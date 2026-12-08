@@ -65,7 +65,7 @@ OBJETOS = {o: None for o in (
     "extruder", "heater_bed", "fan", "temperature_fan placa", "output_pin caselight", "output_pin luz_cabecote",
     "gcode_move", "toolhead", "motion_report", "filament_switch_sensor fila", "bed_mesh",
     "configfile", "manual_probe", "temperature_sensor mcu_placa_mae")}
-PLACA_AUTO = 45          # alvo da ventoinha da placa no modo automático (n4max/mainboard.cfg)
+PLACA_AUTO = 55          # alvo da ventoinha da placa no modo automático (n4max/mainboard.cfg)
 
 
 def num(v, casas=1):
@@ -1592,8 +1592,9 @@ class App:
             self.gcode("M107")
             return
         if alvo == "placa":
-            # a da placa segue a temperatura do RK3328; "Sempre ligada" = alvo 0 °C
-            alvo_t = PLACA_AUTO if op == "auto" else 0
+            # a da placa segue a temperatura do RK3328; "Sempre ligada" = alvo 1 °C
+            # (alvo 0 DESLIGA a ventoinha no temperature_fan do Klipper)
+            alvo_t = PLACA_AUTO if op == "auto" else 1
             self.gcode(f"SET_TEMPERATURE_FAN_TARGET TEMPERATURE_FAN=placa TARGET={alvo_t}")
             return
         v = self.o("fan").get("speed", 0) / max(self.cfg_fan_max(), 0.01)

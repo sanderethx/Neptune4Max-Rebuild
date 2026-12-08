@@ -59,7 +59,7 @@ app.st.update({
     "print_stats": {"state": "printing", "filename": "peca0.gcode", "print_duration": 600, "info": {}},
     "virtual_sdcard": {"progress": 0.4}, "display_status": {"progress": 0.4},
     "extruder": {"temperature": 214, "target": 215}, "heater_bed": {"temperature": 60, "target": 60},
-    "fan": {"speed": 0.8}, "temperature_fan placa": {"temperature": 47, "target": 45, "speed": 1.0},
+    "fan": {"speed": 0.8}, "temperature_fan placa": {"temperature": 47, "target": 55, "speed": 0.4},
     "output_pin caselight": {"value": 1}, "output_pin luz_cabecote": {"value": 1},
     "gcode_move": {"gcode_position": [10, 10, 1.2, 0], "speed_factor": 1, "extrude_factor": 1,
                    "homing_origin": [0, 0, 0.05]},
