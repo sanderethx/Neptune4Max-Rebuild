@@ -1,0 +1,134 @@
+#!/bin/bash
+# Wi-Fi da N4MAX com wpa_supplicant e arquivo permanente, como na fábrica:
+#   /etc/wpa_supplicant/wpa_supplicant-wlan0.conf  (serviço wpa_supplicant@wlan0)
+#   /etc/systemd/network/30-n4max-wlan0.network     (DHCP pelo systemd-networkd)
+# Assim a rede escolhida pela tela (via wpa_supplicant) continua
+# valendo depois de reiniciar. O netplan fica só com o cabo.
+#
+# n4max-wifi-setup               lê /boot/n4max-wifi.txt (editável no Windows),
+#                              grava a rede e apaga a senha do cartão
+# n4max-wifi-setup --migrate     converte a rede do netplan (instalações antigas)
+set -u
+CONF=/boot/n4max-wifi.txt
+WPA=/etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+NET=/etc/systemd/network/30-n4max-wlan0.network
+OLD_NETPLAN=/etc/netplan/20-n4max-wifi.yaml
+TEMPLATE=/opt/n4max/system/firstboot/n4max-wifi.txt
+
+hex() { printf '%s' "$1" | od -An -tx1 | tr -d ' \n'; }
+
+# write_network SSID SENHA PAIS: grava o wpa_supplicant-wlan0.conf com essa rede
+write_network() {
+    local ssid=$1 psk=$2 pais=$3 block=""
+    if [ -z "$ssid" ]; then
+        :   # só a configuração base
+    elif [ -n "$psk" ]; then
+        # PSK em hexadecimal: a senha em texto não fica no disco
+        block=$(wpa_passphrase "$ssid" "$psk") || {
+            echo "n4max-wifi-setup: senha inválida (o WPA exige de 8 a 63 caracteres)"; return 1; }
+        block=$(printf '%s\n' "$block" | grep -E '^\s*psk=[0-9a-f]{64}$')
+        block="network={
+	ssid=$(hex "$ssid")
+	scan_ssid=1
+$block
+}"
+    else
+        block="network={
+	ssid=$(hex "$ssid")
+	scan_ssid=1
+	key_mgmt=NONE
+}"
+    fi
+    umask 077
+    {
+        echo "# Gerado por n4max-wifi-setup; a tela pode acrescentar redes (update_config)"
+        echo "ctrl_interface=DIR=/run/wpa_supplicant GROUP=netdev"
+        echo "update_config=1"
+        echo "country=$pais"
+        echo
+        echo "$block"
+    } > "$WPA.new" && mv "$WPA.new" "$WPA"
+}
+
+ensure_service() {
+    if [ ! -f "$NET" ]; then
+        cat > "$NET" <<'EOF'
+[Match]
+Name=wlan0
+
+[Network]
+DHCP=ipv4
+
+[DHCPv4]
+# Identifica-se pelo MAC, como a fábrica (reservas de IP por MAC no roteador)
+ClientIdentifier=mac
+RouteMetric=600
+EOF
+    fi
+    # Legível pelo systemd-networkd (usuário systemd-network); não tem senha
+    chmod 644 "$NET"
+    # Wi-Fi sai do netplan
+    rm -f "$OLD_NETPLAN"
+    rm -rf /etc/systemd/network/10-netplan-wlan0.network.d
+    netplan generate 2>/dev/null
+    systemctl stop netplan-wpa-wlan0.service 2>/dev/null
+    systemctl daemon-reload
+    systemctl enable wpa_supplicant@wlan0.service >/dev/null 2>&1
+    # --no-block: no boot este script roda antes do wpa_supplicant@wlan0
+    systemctl restart --no-block wpa_supplicant@wlan0.service
+    networkctl reload
+}
+
+case "${1:-}" in
+    --init)
+        # Configuração base sem rede: a tela já consegue procurar e salvar redes
+        [ -f "$WPA" ] || write_network "" "" "BR"
+        ensure_service
+        exit 0
+        ;;
+    --migrate)
+        [ -f "$OLD_NETPLAN" ] || { echo "Nada a migrar ($OLD_NETPLAN não existe)"; exit 0; }
+        read -r ssid psk < <(python3 - "$OLD_NETPLAN" <<'PY'
+import sys, yaml
+ap = yaml.safe_load(open(sys.argv[1]))["network"]["wifis"]["wlan0"]["access-points"]
+ssid, cfg = next(iter(ap.items()))
+print(ssid.encode().hex(), ((cfg or {}).get("password") or "").encode().hex())
+PY
+)
+        unhex() { python3 -c "import sys;print(bytes.fromhex(sys.argv[1]).decode(),end='')" "$1"; }
+        ssid=$(unhex "$ssid"); psk=$(unhex "$psk")
+        pais=$(sed -n 's/.*ieee80211_regdom=//p' /etc/modprobe.d/n4max-regdom.conf 2>/dev/null)
+        write_network "$ssid" "$psk" "${pais:-BR}" || exit 1
+        ensure_service
+        echo "n4max-wifi-setup: rede \"$ssid\" migrada do netplan para o wpa_supplicant"
+        exit 0
+        ;;
+esac
+
+get() { sed -n "s/^$1=//p" "$CONF" | tr -d '\r' | head -1; }
+ssid=""; [ -f "$CONF" ] && ssid=$(get SSID)
+if [ -z "$ssid" ]; then
+    # Sem rede pedida: garante a configuração base (menu de Wi-Fi da tela)
+    [ -f "$WPA" ] || { write_network "" "" "BR"; ensure_service; }
+    exit 0
+fi
+psk=$(get SENHA); pais=$(get PAIS)
+pais=${pais:-BR}
+case "$pais" in
+    [A-Z][A-Z]) echo "options cfg80211 ieee80211_regdom=$pais" > /etc/modprobe.d/n4max-regdom.conf ;;
+    *) pais=BR ;;
+esac
+
+write_network "$ssid" "$psk" "$pais" || exit 1
+ensure_service
+echo "n4max-wifi-setup: rede \"$ssid\" configurada"
+
+# Remove a senha do cartão (a partição de boot é FAT e legível por qualquer um)
+{
+    if [ -f "$TEMPLATE" ]; then sed '/^SSID=/,$d' "$TEMPLATE"; fi
+    echo "# Configurado em $(date '+%Y-%m-%d %H:%M'): rede \"$ssid\""
+    echo "SSID="
+    echo "SENHA="
+    echo "PAIS=$pais"
+} | sed 's/$/\r/' > "$CONF.new" && mv "$CONF.new" "$CONF"
+sync

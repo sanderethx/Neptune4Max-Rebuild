@@ -1,0 +1,8 @@
+firmware/out/
+__pycache__/
+*.pyc
+keys/authorized_keys
+tela/build/
+tela/previa/prancha.png
+tela/cliente/__pycache__/
+tests/__pycache__/

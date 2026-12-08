@@ -1,0 +1,78 @@
+{
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "compatible_printers": [
+        "Elegoo Neptune 4 Max 0.4 - Sander-N4Max"
+    ],
+    "compatible_prints": [
+        "0.12mm Fine @N4Max ABS - Sander-N4Max",
+        "0.16mm Optimal @N4Max ABS - Sander-N4Max",
+        "0.20mm Standard @N4Max ABS - Sander-N4Max",
+        "0.20mm Strength @N4Max ABS - Sander-N4Max",
+        "0.24mm Draft @N4Max ABS - Sander-N4Max",
+        "0.28mm Extra Draft @N4Max ABS - Sander-N4Max"
+    ],
+    "cool_plate_temp": [
+        "0"
+    ],
+    "cool_plate_temp_initial_layer": [
+        "0"
+    ],
+    "default_filament_colour": [
+        "#FFFF00"
+    ],
+    "eng_plate_temp": [
+        "100"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "100"
+    ],
+    "fan_max_speed": [
+        "30"
+    ],
+    "fan_min_speed": [
+        "10"
+    ],
+    "filament_settings_id": [
+        "ABS - Sander-N4Max"
+    ],
+    "filament_shrink": [
+        "99.4%"
+    ],
+    "from": "User",
+    "hot_plate_temp": [
+        "100"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "100"
+    ],
+    "inherits": "Generic ABS @System",
+    "name": "ABS - Sander-N4Max",
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "250"
+    ],
+    "supertack_plate_temp": [
+        "100"
+    ],
+    "supertack_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_cool_plate_temp": [
+        "100"
+    ],
+    "textured_cool_plate_temp_initial_layer": [
+        "100"
+    ],
+    "textured_plate_temp": [
+        "100"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "100"
+    ],
+    "type": "filament",
+    "version": "2.4.0.15"
+}

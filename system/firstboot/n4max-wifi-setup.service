@@ -1,0 +1,11 @@
+[Unit]
+Description=N4MAX: configura o Wi-Fi a partir de /boot/n4max-wifi.txt
+After=local-fs.target
+Before=wpa_supplicant@wlan0.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/n4max-wifi-setup
+
+[Install]
+WantedBy=multi-user.target

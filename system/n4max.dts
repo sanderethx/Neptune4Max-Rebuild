@@ -1,0 +1,101 @@
+// Overlay da placa Elegoo Neptune 4 Max sobre o DTB "rk3328-mkspi" do Armbian
+//
+// Usar junto com o overlay oficial "rk3328-mkspi-disable-lcd-spi", que desliga a
+// LCD/touch SPI da MKS PI e ativa a UART1 (a LCD usa GPIO3_A4/A6 = TX/RX da UART1,
+// onde a Neptune liga a tela TJC, /dev/ttyS1).
+//
+// Este overlay replica o DTB de fábrica da Neptune 4 Max (placa ZNP-K1 V2.0,
+// /proc/device-tree decompilado em 2026-12-07), idêntico ao da TwoTrees SK1:
+//  1. Wi-Fi AP6212 (BCM43430) na SDIO1 (mmc@ff510000), que o DTB mkspi não ativa:
+//     bus-width 4, cap-sd-highspeed, cap-sdio-irq, non-removable, 150 MHz,
+//     pinos sdmmc1-clk/cmd/bus4; mmc-pwrseq-simple com reset em GPIO1_C2,
+//     ativo em baixo, sem pull.
+//  2. SPI0 só com 2 chip-selects (GPIO3_B0, GPIO3_A7), como na fábrica: o DTB
+//     mkspi usa GPIO1_C2 como CS2 (spidev), o mesmo pino do reset do Wi-Fi.
+//  3. spidev0.0 e spidev0.1 para os 2 ADXL345 (só na Neptune; na SK1 o ADXL
+//     ficava na toolhead).
+//
+// Instalação: dtc -@ -I dts -O dtb -o /boot/overlay-user/n4max.dtbo n4max.dts
+//             e "user_overlays=n4max" no /boot/armbianEnv.txt
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "rockchip,rk3328";
+
+	fragment@0 {
+		target = <&pinctrl>;
+		__overlay__ {
+			n4max-wifi {
+				n4max_wifi_enable_h: n4max-wifi-enable-h {
+					rockchip,pins = <1 18 0 &pcfg_pull_none>;
+				};
+			};
+		};
+	};
+
+	fragment@1 {
+		target-path = "/";
+		__overlay__ {
+			n4max_sdio_pwrseq: n4max-sdio-pwrseq {
+				compatible = "mmc-pwrseq-simple";
+				pinctrl-names = "default";
+				pinctrl-0 = <&n4max_wifi_enable_h>;
+				reset-gpios = <&gpio1 18 1>;
+			};
+		};
+	};
+
+	fragment@2 {
+		target = <&sdio>;
+		__overlay__ {
+			bus-width = <4>;
+			cap-sd-highspeed;
+			cap-sdio-irq;
+			non-removable;
+			max-frequency = <150000000>;
+			mmc-pwrseq = <&n4max_sdio_pwrseq>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&sdmmc1_clk &sdmmc1_cmd &sdmmc1_bus4>;
+			status = "okay";
+		};
+	};
+
+	fragment@3 {
+		target = <&spi0>;
+		__overlay__ {
+			cs-gpios = <&gpio3 8 1>, <&gpio3 7 1>;
+		};
+	};
+
+	fragment@4 {
+		target-path = "/spi@ff190000/spi_for_cs2@2";
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	// 3. Acelerômetros ADXL345 (cabeçote e mesa) no SPI0, como na fábrica:
+	//    spidev0.0 (CS0, GPIO3_B0) e spidev0.1 (CS1, GPIO3_A7), usados pelo
+	//    MCU Linux do Klipper. Nós novos (os da LCD/touch da MKS PI ficam
+	//    desligados e com os pinos deles, que são da tela TJC).
+	fragment@5 {
+		target = <&spi0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			n4max_adxl0: spidev@0 {
+				compatible = "armbian,spi-dev";
+				reg = <0>;
+				spi-max-frequency = <5000000>;
+				status = "okay";
+			};
+			n4max_adxl1: spidev@1 {
+				compatible = "armbian,spi-dev";
+				reg = <1>;
+				spi-max-frequency = <5000000>;
+				status = "okay";
+			};
+		};
+	};
+};

@@ -1,0 +1,3909 @@
+{
+ "tela": [
+  272,
+  480
+ ],
+ "paginas": {
+  "inicio": {
+   "fundo": 0,
+   "press": 1,
+   "textos": [
+    {
+     "n": "status",
+     "x": 61,
+     "y": 6,
+     "w": 118,
+     "h": 16,
+     "f": 0,
+     "cor": 16049,
+     "al": "centro",
+     "ex": "● Imprimindo",
+     "botao": null
+    },
+    {
+     "n": "hora",
+     "x": 224,
+     "y": 6,
+     "w": 40,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "dir",
+     "ex": "14:32",
+     "botao": null
+    },
+    {
+     "n": "bico",
+     "x": 20,
+     "y": 64,
+     "w": 140,
+     "h": 56,
+     "f": 1,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "215°",
+     "botao": "card_bico"
+    },
+    {
+     "n": "bico_alvo",
+     "x": 160,
+     "y": 96,
+     "w": 92,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "dir",
+     "ex": "Alvo 215°",
+     "botao": "card_bico"
+    },
+    {
+     "n": "mesa",
+     "x": 20,
+     "y": 174,
+     "w": 140,
+     "h": 56,
+     "f": 1,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "60°",
+     "botao": "card_mesa"
+    },
+    {
+     "n": "mesa_alvo",
+     "x": 160,
+     "y": 206,
+     "w": 92,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "dir",
+     "ex": "Alvo 60°",
+     "botao": "card_mesa"
+    }
+   ],
+   "botoes": [
+    {
+     "n": "card_bico",
+     "x": 8,
+     "y": 32,
+     "w": 257,
+     "h": 103,
+     "sel": false
+    },
+    {
+     "n": "card_mesa",
+     "x": 8,
+     "y": 142,
+     "w": 257,
+     "h": 103,
+     "sel": false
+    },
+    {
+     "n": "imprimir",
+     "x": 8,
+     "y": 252,
+     "w": 125,
+     "h": 107,
+     "sel": false
+    },
+    {
+     "n": "mover",
+     "x": 140,
+     "y": 252,
+     "w": 125,
+     "h": 107,
+     "sel": false
+    },
+    {
+     "n": "temperatura",
+     "x": 8,
+     "y": 366,
+     "w": 125,
+     "h": 107,
+     "sel": false
+    },
+    {
+     "n": "menu",
+     "x": 140,
+     "y": 366,
+     "w": 125,
+     "h": 107,
+     "sel": false
+    }
+   ],
+   "barras": [
+    {
+     "n": "bico_barra",
+     "x": 20,
+     "y": 120,
+     "w": 232,
+     "h": 6,
+     "cor": 64329,
+     "fundo": 8485,
+     "frac": 1.0
+    },
+    {
+     "n": "mesa_barra",
+     "x": 20,
+     "y": 230,
+     "w": 232,
+     "h": 6,
+     "cor": 64329,
+     "fundo": 8485,
+     "frac": 1.0
+    }
+   ],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "imprimindo": {
+   "fundo": 2,
+   "press": 3,
+   "textos": [
+    {
+     "n": "status",
+     "x": 61,
+     "y": 6,
+     "w": 118,
+     "h": 16,
+     "f": 0,
+     "cor": 16049,
+     "al": "centro",
+     "ex": "● Imprimindo",
+     "botao": null
+    },
+    {
+     "n": "hora",
+     "x": 224,
+     "y": 6,
+     "w": 40,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "dir",
+     "ex": "14:32",
+     "botao": null
+    },
+    {
+     "n": "arquivo",
+     "x": 128,
+     "y": 34,
+     "w": 136,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Suporte_celular",
+     "botao": null
+    },
+    {
+     "n": "pct",
+     "x": 128,
+     "y": 58,
+     "w": 136,
+     "h": 24,
+     "f": 2,
+     "cor": 9783,
+     "al": "esq",
+     "ex": "62%",
+     "botao": null
+    },
+    {
+     "n": "fim",
+     "x": 128,
+     "y": 110,
+     "w": 136,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Fim 15:56",
+     "botao": null
+    },
+    {
+     "n": "restante_sub",
+     "x": 16,
+     "y": 176,
+     "w": 112,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Total 3h 10m",
+     "botao": null
+    },
+    {
+     "n": "restante",
+     "x": 128,
+     "y": 162,
+     "w": 128,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "dir",
+     "ex": "1h 24m",
+     "botao": null
+    },
+    {
+     "n": "camada_sub",
+     "x": 16,
+     "y": 226,
+     "w": 112,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Z 9,00 mm",
+     "botao": null
+    },
+    {
+     "n": "camada",
+     "x": 128,
+     "y": 212,
+     "w": 128,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "dir",
+     "ex": "45/210",
+     "botao": null
+    },
+    {
+     "n": "veloc_sub",
+     "x": 16,
+     "y": 276,
+     "w": 112,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "180 mm/s",
+     "botao": null
+    },
+    {
+     "n": "veloc",
+     "x": 128,
+     "y": 262,
+     "w": 128,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "dir",
+     "ex": "100%",
+     "botao": null
+    },
+    {
+     "n": "bico",
+     "x": 18,
+     "y": 334,
+     "w": 62,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "215°",
+     "botao": "card_bico"
+    },
+    {
+     "n": "bico_alvo",
+     "x": 80,
+     "y": 340,
+     "w": 44,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "/215°",
+     "botao": "card_bico"
+    },
+    {
+     "n": "mesa",
+     "x": 150,
+     "y": 334,
+     "w": 62,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "60°",
+     "botao": "card_mesa"
+    },
+    {
+     "n": "mesa_alvo",
+     "x": 212,
+     "y": 340,
+     "w": 44,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "/60°",
+     "botao": "card_mesa"
+    }
+   ],
+   "botoes": [
+    {
+     "n": "card_bico",
+     "x": 8,
+     "y": 304,
+     "w": 125,
+     "h": 63,
+     "sel": false
+    },
+    {
+     "n": "card_mesa",
+     "x": 140,
+     "y": 304,
+     "w": 125,
+     "h": 63,
+     "sel": false
+    },
+    {
+     "n": "pausar",
+     "x": 8,
+     "y": 374,
+     "w": 125,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "ajustes",
+     "x": 140,
+     "y": 374,
+     "w": 125,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "luz",
+     "x": 8,
+     "y": 426,
+     "w": 125,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "cancelar",
+     "x": 140,
+     "y": 426,
+     "w": 125,
+     "h": 47,
+     "sel": false
+    }
+   ],
+   "barras": [
+    {
+     "n": "progresso",
+     "x": 128,
+     "y": 92,
+     "w": 136,
+     "h": 8,
+     "cor": 9783,
+     "fundo": 8485,
+     "frac": 0.62
+    }
+   ],
+   "miniaturas": [
+    {
+     "n": "mini",
+     "x": 8,
+     "y": 32,
+     "w": 112,
+     "h": 112,
+     "comp": "ep0",
+     "cx": 8,
+     "cy": 32,
+     "cl": 112
+    }
+   ],
+   "sinais": []
+  },
+  "arquivos": {
+   "fundo": 4,
+   "press": 5,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "43 arquivos",
+     "botao": null
+    },
+    {
+     "n": "nome0",
+     "x": 68,
+     "y": 65,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Suporte_celular_PETG",
+     "botao": "linha0"
+    },
+    {
+     "n": "det0",
+     "x": 68,
+     "y": 87,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "1h 24m  ·  PETG  ·  4,2 m",
+     "botao": "linha0"
+    },
+    {
+     "n": "nome1",
+     "x": 68,
+     "y": 135,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "LeafLampv2_PETG",
+     "botao": "linha1"
+    },
+    {
+     "n": "det1",
+     "x": 68,
+     "y": 157,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "2h 46m  ·  PETG  ·  9,8 m",
+     "botao": "linha1"
+    },
+    {
+     "n": "nome2",
+     "x": 68,
+     "y": 205,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Manto_PLA",
+     "botao": "linha2"
+    },
+    {
+     "n": "det2",
+     "x": 68,
+     "y": 227,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "6h 45m  ·  PLA  ·  21,3 m",
+     "botao": "linha2"
+    },
+    {
+     "n": "nome3",
+     "x": 68,
+     "y": 275,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Cube_PLA",
+     "botao": "linha3"
+    },
+    {
+     "n": "det3",
+     "x": 68,
+     "y": 297,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "10m 12s  ·  PLA  ·  0,6 m",
+     "botao": "linha3"
+    },
+    {
+     "n": "nome4",
+     "x": 68,
+     "y": 345,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Vaso_espiral",
+     "botao": "linha4"
+    },
+    {
+     "n": "det4",
+     "x": 68,
+     "y": 367,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "3h 02m  ·  PLA  ·  12,1 m",
+     "botao": "linha4"
+    },
+    {
+     "n": "nome5",
+     "x": 68,
+     "y": 415,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Engrenagem_PETG",
+     "botao": "linha5"
+    },
+    {
+     "n": "det5",
+     "x": 68,
+     "y": 437,
+     "w": 160,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "45m  ·  PETG  ·  2,0 m",
+     "botao": "linha5"
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 97,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "linha0",
+     "x": 8,
+     "y": 52,
+     "w": 249,
+     "h": 65,
+     "sel": false
+    },
+    {
+     "n": "linha1",
+     "x": 8,
+     "y": 122,
+     "w": 249,
+     "h": 65,
+     "sel": false
+    },
+    {
+     "n": "linha2",
+     "x": 8,
+     "y": 192,
+     "w": 249,
+     "h": 65,
+     "sel": false
+    },
+    {
+     "n": "linha3",
+     "x": 8,
+     "y": 262,
+     "w": 249,
+     "h": 65,
+     "sel": false
+    },
+    {
+     "n": "linha4",
+     "x": 8,
+     "y": 332,
+     "w": 249,
+     "h": 65,
+     "sel": false
+    },
+    {
+     "n": "linha5",
+     "x": 8,
+     "y": 402,
+     "w": 249,
+     "h": 65,
+     "sel": false
+    }
+   ],
+   "barras": [
+    {
+     "n": "rolagem",
+     "x": 261,
+     "y": 52,
+     "w": 5,
+     "h": 414,
+     "cor": 36020,
+     "fundo": 8485,
+     "frac": 0.25
+    }
+   ],
+   "miniaturas": [
+    {
+     "n": "mini0",
+     "x": 13,
+     "y": 60,
+     "w": 48,
+     "h": 48,
+     "comp": "ep2",
+     "cx": 13,
+     "cy": 60,
+     "cl": 48
+    },
+    {
+     "n": "mini1",
+     "x": 13,
+     "y": 130,
+     "w": 48,
+     "h": 48,
+     "comp": "ep3",
+     "cx": 13,
+     "cy": 130,
+     "cl": 48
+    },
+    {
+     "n": "mini2",
+     "x": 13,
+     "y": 200,
+     "w": 48,
+     "h": 48,
+     "comp": "ep4",
+     "cx": 13,
+     "cy": 200,
+     "cl": 48
+    },
+    {
+     "n": "mini3",
+     "x": 13,
+     "y": 270,
+     "w": 48,
+     "h": 48,
+     "comp": "ep5",
+     "cx": 13,
+     "cy": 270,
+     "cl": 48
+    },
+    {
+     "n": "mini4",
+     "x": 13,
+     "y": 340,
+     "w": 48,
+     "h": 48,
+     "comp": "ep6",
+     "cx": 13,
+     "cy": 340,
+     "cl": 48
+    },
+    {
+     "n": "mini5",
+     "x": 13,
+     "y": 410,
+     "w": 48,
+     "h": 48,
+     "comp": "ep7",
+     "cx": 13,
+     "cy": 410,
+     "cl": 48
+    }
+   ],
+   "sinais": []
+  },
+  "confirmar": {
+   "fundo": 6,
+   "press": 7,
+   "textos": [
+    {
+     "n": "nome",
+     "x": 8,
+     "y": 218,
+     "w": 256,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Suporte_celular_PETG",
+     "botao": null
+    },
+    {
+     "n": "tempo",
+     "x": 16,
+     "y": 265,
+     "w": 240,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "1h 24m",
+     "botao": null
+    },
+    {
+     "n": "filamento",
+     "x": 16,
+     "y": 301,
+     "w": 240,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "PETG · 4,2 m · 12 g",
+     "botao": null
+    },
+    {
+     "n": "altura",
+     "x": 16,
+     "y": 337,
+     "w": 240,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "38,4 mm · 210 camadas",
+     "botao": null
+    },
+    {
+     "n": "fatiador",
+     "x": 16,
+     "y": 373,
+     "w": 240,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "OrcaSlicer",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 100,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "voltar2",
+     "x": 8,
+     "y": 408,
+     "w": 101,
+     "h": 63,
+     "sel": false
+    },
+    {
+     "n": "imprimir",
+     "x": 116,
+     "y": 408,
+     "w": 149,
+     "h": 63,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [
+    {
+     "n": "mini",
+     "x": 48,
+     "y": 34,
+     "w": 176,
+     "h": 176,
+     "comp": "ep1",
+     "cx": 48,
+     "cy": 34,
+     "cl": 176
+    }
+   ],
+   "sinais": []
+  },
+  "menu": {
+   "fundo": 8,
+   "press": 9,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Pronta  ·  192.168.1.100",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 76,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "filamento",
+     "x": 8,
+     "y": 52,
+     "w": 125,
+     "h": 99,
+     "sel": false
+    },
+    {
+     "n": "calibracao",
+     "x": 140,
+     "y": 52,
+     "w": 125,
+     "h": 99,
+     "sel": false
+    },
+    {
+     "n": "ventoinhas",
+     "x": 8,
+     "y": 158,
+     "w": 125,
+     "h": 99,
+     "sel": false
+    },
+    {
+     "n": "luz",
+     "x": 140,
+     "y": 158,
+     "w": 125,
+     "h": 99,
+     "sel": true
+    },
+    {
+     "n": "rede",
+     "x": 8,
+     "y": 264,
+     "w": 125,
+     "h": 99,
+     "sel": false
+    },
+    {
+     "n": "macros",
+     "x": 140,
+     "y": 264,
+     "w": 125,
+     "h": 99,
+     "sel": false
+    },
+    {
+     "n": "motores",
+     "x": 8,
+     "y": 370,
+     "w": 125,
+     "h": 99,
+     "sel": false
+    },
+    {
+     "n": "sistema",
+     "x": 140,
+     "y": 370,
+     "w": 125,
+     "h": 99,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "ajustes": {
+   "fundo": 10,
+   "press": 11,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Imprimindo  ·  camada 45/210",
+     "botao": null
+    },
+    {
+     "n": "zoffset",
+     "x": 18,
+     "y": 96,
+     "w": 236,
+     "h": 40,
+     "f": 3,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "+0,050",
+     "botao": null
+    },
+    {
+     "n": "zsalvo",
+     "x": 18,
+     "y": 138,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "centro",
+     "ex": "Salvo: 1,340 mm",
+     "botao": null
+    },
+    {
+     "n": "velocidade",
+     "x": 42,
+     "y": 292,
+     "w": 76,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "100%",
+     "botao": null
+    },
+    {
+     "n": "fluxo",
+     "x": 42,
+     "y": 348,
+     "w": 76,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "100%",
+     "botao": null
+    },
+    {
+     "n": "ventoinha",
+     "x": 42,
+     "y": 404,
+     "w": 76,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "100%",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 88,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "z_baixar",
+     "x": 18,
+     "y": 160,
+     "w": 115,
+     "h": 45,
+     "sel": false
+    },
+    {
+     "n": "z_subir",
+     "x": 140,
+     "y": 160,
+     "w": 115,
+     "h": 45,
+     "sel": false
+    },
+    {
+     "n": "passo0",
+     "x": 18,
+     "y": 228,
+     "w": 56,
+     "h": 27,
+     "sel": false
+    },
+    {
+     "n": "passo1",
+     "x": 78,
+     "y": 228,
+     "w": 56,
+     "h": 27,
+     "sel": true
+    },
+    {
+     "n": "passo2",
+     "x": 139,
+     "y": 228,
+     "w": 56,
+     "h": 27,
+     "sel": false
+    },
+    {
+     "n": "passo3",
+     "x": 199,
+     "y": 228,
+     "w": 56,
+     "h": 27,
+     "sel": false
+    },
+    {
+     "n": "velocidade_menos",
+     "x": 166,
+     "y": 276,
+     "w": 43,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "velocidade_mais",
+     "x": 214,
+     "y": 276,
+     "w": 43,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "fluxo_menos",
+     "x": 166,
+     "y": 332,
+     "w": 43,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "fluxo_mais",
+     "x": 214,
+     "y": 332,
+     "w": 43,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "ventoinha_menos",
+     "x": 166,
+     "y": 388,
+     "w": 43,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "ventoinha_mais",
+     "x": 214,
+     "y": 388,
+     "w": 43,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "salvar_z",
+     "x": 8,
+     "y": 438,
+     "w": 257,
+     "h": 39,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "temperaturas": {
+   "fundo": 12,
+   "press": 13,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Pronta",
+     "botao": null
+    },
+    {
+     "n": "bico",
+     "x": 22,
+     "y": 84,
+     "w": 150,
+     "h": 40,
+     "f": 3,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "23°",
+     "botao": null
+    },
+    {
+     "n": "bico_alvo",
+     "x": 28,
+     "y": 143,
+     "w": 100,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "200°",
+     "botao": null
+    },
+    {
+     "n": "mesa",
+     "x": 22,
+     "y": 214,
+     "w": 150,
+     "h": 40,
+     "f": 3,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "25°",
+     "botao": null
+    },
+    {
+     "n": "mesa_alvo",
+     "x": 28,
+     "y": 273,
+     "w": 100,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "60°",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 128,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "bico_alvo_menos",
+     "x": 162,
+     "y": 132,
+     "w": 41,
+     "h": 33,
+     "sel": false
+    },
+    {
+     "n": "bico_alvo_mais",
+     "x": 208,
+     "y": 132,
+     "w": 41,
+     "h": 33,
+     "sel": false
+    },
+    {
+     "n": "mesa_alvo_menos",
+     "x": 162,
+     "y": 262,
+     "w": 41,
+     "h": 33,
+     "sel": false
+    },
+    {
+     "n": "mesa_alvo_mais",
+     "x": 208,
+     "y": 262,
+     "w": 41,
+     "h": 33,
+     "sel": false
+    },
+    {
+     "n": "pla",
+     "x": 8,
+     "y": 332,
+     "w": 125,
+     "h": 69,
+     "sel": false
+    },
+    {
+     "n": "petg",
+     "x": 140,
+     "y": 332,
+     "w": 125,
+     "h": 69,
+     "sel": false
+    },
+    {
+     "n": "abs",
+     "x": 8,
+     "y": 408,
+     "w": 125,
+     "h": 69,
+     "sel": false
+    },
+    {
+     "n": "desligar",
+     "x": 140,
+     "y": 408,
+     "w": 125,
+     "h": 69,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "mover": {
+   "fundo": 14,
+   "press": 15,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "X 128,0   Y 128,0   Z 10,00",
+     "botao": null
+    },
+    {
+     "n": "z",
+     "x": 96,
+     "y": 278,
+     "w": 80,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "10,00",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 80,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "y_mais",
+     "x": 110,
+     "y": 58,
+     "w": 53,
+     "h": 53,
+     "sel": false
+    },
+    {
+     "n": "y_menos",
+     "x": 110,
+     "y": 182,
+     "w": 53,
+     "h": 53,
+     "sel": false
+    },
+    {
+     "n": "x_menos",
+     "x": 48,
+     "y": 120,
+     "w": 53,
+     "h": 53,
+     "sel": false
+    },
+    {
+     "n": "x_mais",
+     "x": 172,
+     "y": 120,
+     "w": 53,
+     "h": 53,
+     "sel": false
+    },
+    {
+     "n": "home_xy",
+     "x": 110,
+     "y": 120,
+     "w": 53,
+     "h": 53,
+     "sel": false
+    },
+    {
+     "n": "z_menos",
+     "x": 18,
+     "y": 256,
+     "w": 75,
+     "h": 55,
+     "sel": false
+    },
+    {
+     "n": "z_mais",
+     "x": 180,
+     "y": 256,
+     "w": 75,
+     "h": 55,
+     "sel": false
+    },
+    {
+     "n": "passo0",
+     "x": 8,
+     "y": 346,
+     "w": 61,
+     "h": 31,
+     "sel": false
+    },
+    {
+     "n": "passo1",
+     "x": 73,
+     "y": 346,
+     "w": 61,
+     "h": 31,
+     "sel": false
+    },
+    {
+     "n": "passo2",
+     "x": 139,
+     "y": 346,
+     "w": 61,
+     "h": 31,
+     "sel": true
+    },
+    {
+     "n": "passo3",
+     "x": 204,
+     "y": 346,
+     "w": 61,
+     "h": 31,
+     "sel": false
+    },
+    {
+     "n": "home_tudo",
+     "x": 8,
+     "y": 384,
+     "w": 125,
+     "h": 43,
+     "sel": false
+    },
+    {
+     "n": "home_z",
+     "x": 140,
+     "y": 384,
+     "w": 125,
+     "h": 43,
+     "sel": false
+    },
+    {
+     "n": "motores",
+     "x": 8,
+     "y": 434,
+     "w": 257,
+     "h": 43,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "filamento": {
+   "fundo": 16,
+   "press": 17,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Sensor: filamento presente",
+     "botao": null
+    },
+    {
+     "n": "bico",
+     "x": 50,
+     "y": 74,
+     "w": 200,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "238° / 240°",
+     "botao": null
+    },
+    {
+     "n": "sensor_txt",
+     "x": 12,
+     "y": 439,
+     "w": 248,
+     "h": 16,
+     "f": 0,
+     "cor": 16049,
+     "al": "centro",
+     "ex": "Sensor: ligado",
+     "botao": "sensor"
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 102,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "material0",
+     "x": 8,
+     "y": 130,
+     "w": 83,
+     "h": 35,
+     "sel": false
+    },
+    {
+     "n": "material1",
+     "x": 95,
+     "y": 130,
+     "w": 83,
+     "h": 35,
+     "sel": true
+    },
+    {
+     "n": "material2",
+     "x": 182,
+     "y": 130,
+     "w": 83,
+     "h": 35,
+     "sel": false
+    },
+    {
+     "n": "carregar",
+     "x": 8,
+     "y": 172,
+     "w": 257,
+     "h": 85,
+     "sel": false
+    },
+    {
+     "n": "descarregar",
+     "x": 8,
+     "y": 264,
+     "w": 257,
+     "h": 85,
+     "sel": false
+    },
+    {
+     "n": "extrudar0",
+     "x": 8,
+     "y": 374,
+     "w": 61,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "extrudar1",
+     "x": 73,
+     "y": 374,
+     "w": 61,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "extrudar2",
+     "x": 139,
+     "y": 374,
+     "w": 61,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "extrudar3",
+     "x": 204,
+     "y": 374,
+     "w": 61,
+     "h": 39,
+     "sel": false
+    },
+    {
+     "n": "sensor",
+     "x": 8,
+     "y": 424,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    }
+   ],
+   "barras": [
+    {
+     "n": "bico_barra",
+     "x": 50,
+     "y": 106,
+     "w": 200,
+     "h": 5,
+     "cor": 64329,
+     "fundo": 8485,
+     "frac": 0.97
+    }
+   ],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "calibracao": {
+   "fundo": 18,
+   "press": 19,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Pronta",
+     "botao": null
+    },
+    {
+     "n": "malha_st",
+     "x": 18,
+     "y": 150,
+     "w": 104,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "9×9 · 0,197 mm",
+     "botao": "malha"
+    },
+    {
+     "n": "zoffset_st",
+     "x": 150,
+     "y": 150,
+     "w": 104,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "1,340 mm",
+     "botao": "zoffset"
+    },
+    {
+     "n": "shaper_st",
+     "x": 18,
+     "y": 288,
+     "w": 104,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "X 57 · Y 26 Hz",
+     "botao": "shaper"
+    },
+    {
+     "n": "velocidade_st",
+     "x": 150,
+     "y": 288,
+     "w": 104,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "—",
+     "botao": "velocidade"
+    },
+    {
+     "n": "pid_bico_st",
+     "x": 18,
+     "y": 426,
+     "w": 104,
+     "h": 16,
+     "f": 0,
+     "cor": 16049,
+     "al": "centro",
+     "ex": "Calibrado",
+     "botao": "pid_bico"
+    },
+    {
+     "n": "pid_mesa_st",
+     "x": 150,
+     "y": 426,
+     "w": 104,
+     "h": 16,
+     "f": 0,
+     "cor": 16049,
+     "al": "centro",
+     "ex": "Calibrado",
+     "botao": "pid_mesa"
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 108,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "malha",
+     "x": 8,
+     "y": 52,
+     "w": 125,
+     "h": 131,
+     "sel": false
+    },
+    {
+     "n": "zoffset",
+     "x": 140,
+     "y": 52,
+     "w": 125,
+     "h": 131,
+     "sel": false
+    },
+    {
+     "n": "shaper",
+     "x": 8,
+     "y": 190,
+     "w": 125,
+     "h": 131,
+     "sel": false
+    },
+    {
+     "n": "velocidade",
+     "x": 140,
+     "y": 190,
+     "w": 125,
+     "h": 131,
+     "sel": false
+    },
+    {
+     "n": "pid_bico",
+     "x": 8,
+     "y": 328,
+     "w": 125,
+     "h": 131,
+     "sel": false
+    },
+    {
+     "n": "pid_mesa",
+     "x": 140,
+     "y": 328,
+     "w": 125,
+     "h": 131,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "rede": {
+   "fundo": 20,
+   "press": 21,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "IP 192.168.1.100",
+     "botao": null
+    },
+    {
+     "n": "nome0",
+     "x": 50,
+     "y": 59,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "MinhaRede",
+     "botao": "rede0"
+    },
+    {
+     "n": "st0",
+     "x": 50,
+     "y": 77,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 16049,
+     "al": "esq",
+     "ex": "Conectada",
+     "botao": "rede0"
+    },
+    {
+     "n": "nome1",
+     "x": 50,
+     "y": 113,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Visitantes",
+     "botao": "rede1"
+    },
+    {
+     "n": "st1",
+     "x": 50,
+     "y": 131,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Protegida",
+     "botao": "rede1"
+    },
+    {
+     "n": "nome2",
+     "x": 50,
+     "y": 167,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Vizinho_5G",
+     "botao": "rede2"
+    },
+    {
+     "n": "st2",
+     "x": 50,
+     "y": 185,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Protegida",
+     "botao": "rede2"
+    },
+    {
+     "n": "nome3",
+     "x": 50,
+     "y": 221,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Rede_aberta",
+     "botao": "rede3"
+    },
+    {
+     "n": "st3",
+     "x": 50,
+     "y": 239,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Aberta",
+     "botao": "rede3"
+    },
+    {
+     "n": "nome4",
+     "x": 50,
+     "y": 275,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Casa",
+     "botao": "rede4"
+    },
+    {
+     "n": "st4",
+     "x": 50,
+     "y": 293,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Protegida",
+     "botao": "rede4"
+    },
+    {
+     "n": "cabo",
+     "x": 8,
+     "y": 408,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Cabo: conectado (10.0.0.5)",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 72,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "rede0",
+     "x": 8,
+     "y": 52,
+     "w": 257,
+     "h": 49,
+     "sel": true
+    },
+    {
+     "n": "rede1",
+     "x": 8,
+     "y": 106,
+     "w": 257,
+     "h": 49,
+     "sel": false
+    },
+    {
+     "n": "rede2",
+     "x": 8,
+     "y": 160,
+     "w": 257,
+     "h": 49,
+     "sel": false
+    },
+    {
+     "n": "rede3",
+     "x": 8,
+     "y": 214,
+     "w": 257,
+     "h": 49,
+     "sel": false
+    },
+    {
+     "n": "rede4",
+     "x": 8,
+     "y": 268,
+     "w": 257,
+     "h": 49,
+     "sel": false
+    },
+    {
+     "n": "buscar",
+     "x": 8,
+     "y": 326,
+     "w": 125,
+     "h": 71,
+     "sel": false
+    },
+    {
+     "n": "outra",
+     "x": 140,
+     "y": 326,
+     "w": 125,
+     "h": 71,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": [
+    {
+     "n": "sinal0",
+     "x": 20,
+     "y": 69
+    },
+    {
+     "n": "sinal1",
+     "x": 20,
+     "y": 123
+    },
+    {
+     "n": "sinal2",
+     "x": 20,
+     "y": 177
+    },
+    {
+     "n": "sinal3",
+     "x": 20,
+     "y": 231
+    },
+    {
+     "n": "sinal4",
+     "x": 20,
+     "y": 285
+    }
+   ]
+  },
+  "teclado": {
+   "fundo": 22,
+   "press": 23,
+   "textos": [
+    {
+     "n": "titulo",
+     "x": 32,
+     "y": 6,
+     "w": 200,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Senha de \"Visitantes\"",
+     "botao": "voltar"
+    },
+    {
+     "n": "senha",
+     "x": 18,
+     "y": 42,
+     "w": 236,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "••••••••",
+     "botao": null
+    },
+    {
+     "n": "t00",
+     "x": 9,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "q",
+     "botao": "k00"
+    },
+    {
+     "n": "t01",
+     "x": 35,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "w",
+     "botao": "k01"
+    },
+    {
+     "n": "t02",
+     "x": 61,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "e",
+     "botao": "k02"
+    },
+    {
+     "n": "t03",
+     "x": 87,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "r",
+     "botao": "k03"
+    },
+    {
+     "n": "t04",
+     "x": 112,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "t",
+     "botao": "k04"
+    },
+    {
+     "n": "t05",
+     "x": 138,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "y",
+     "botao": "k05"
+    },
+    {
+     "n": "t06",
+     "x": 164,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "u",
+     "botao": "k06"
+    },
+    {
+     "n": "t07",
+     "x": 190,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "i",
+     "botao": "k07"
+    },
+    {
+     "n": "t08",
+     "x": 216,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "o",
+     "botao": "k08"
+    },
+    {
+     "n": "t09",
+     "x": 242,
+     "y": 154,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "p",
+     "botao": "k09"
+    },
+    {
+     "n": "t10",
+     "x": 22,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "a",
+     "botao": "k10"
+    },
+    {
+     "n": "t11",
+     "x": 48,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "s",
+     "botao": "k11"
+    },
+    {
+     "n": "t12",
+     "x": 74,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "d",
+     "botao": "k12"
+    },
+    {
+     "n": "t13",
+     "x": 100,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "f",
+     "botao": "k13"
+    },
+    {
+     "n": "t14",
+     "x": 125,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "g",
+     "botao": "k14"
+    },
+    {
+     "n": "t15",
+     "x": 151,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "h",
+     "botao": "k15"
+    },
+    {
+     "n": "t16",
+     "x": 177,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "j",
+     "botao": "k16"
+    },
+    {
+     "n": "t17",
+     "x": 203,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "k",
+     "botao": "k17"
+    },
+    {
+     "n": "t18",
+     "x": 229,
+     "y": 220,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "l",
+     "botao": "k18"
+    },
+    {
+     "n": "t20",
+     "x": 48,
+     "y": 286,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "z",
+     "botao": "k20"
+    },
+    {
+     "n": "t21",
+     "x": 74,
+     "y": 286,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "x",
+     "botao": "k21"
+    },
+    {
+     "n": "t22",
+     "x": 100,
+     "y": 286,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "c",
+     "botao": "k22"
+    },
+    {
+     "n": "t23",
+     "x": 125,
+     "y": 286,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "v",
+     "botao": "k23"
+    },
+    {
+     "n": "t24",
+     "x": 151,
+     "y": 286,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "b",
+     "botao": "k24"
+    },
+    {
+     "n": "t25",
+     "x": 177,
+     "y": 286,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "n",
+     "botao": "k25"
+    },
+    {
+     "n": "t26",
+     "x": 203,
+     "y": 286,
+     "w": 21,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "m",
+     "botao": "k26"
+    },
+    {
+     "n": "modo_txt",
+     "x": 66,
+     "y": 352,
+     "w": 42,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "123",
+     "botao": "modo"
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 239,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "conectar",
+     "x": 8,
+     "y": 82,
+     "w": 257,
+     "h": 41,
+     "sel": false
+    },
+    {
+     "n": "k00",
+     "x": 8,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k01",
+     "x": 33,
+     "y": 132,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k02",
+     "x": 59,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k03",
+     "x": 85,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k04",
+     "x": 111,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k05",
+     "x": 137,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k06",
+     "x": 163,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k07",
+     "x": 189,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k08",
+     "x": 214,
+     "y": 132,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k09",
+     "x": 240,
+     "y": 132,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k10",
+     "x": 20,
+     "y": 198,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k11",
+     "x": 46,
+     "y": 198,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k12",
+     "x": 72,
+     "y": 198,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k13",
+     "x": 98,
+     "y": 198,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k14",
+     "x": 124,
+     "y": 198,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k15",
+     "x": 150,
+     "y": 198,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k16",
+     "x": 176,
+     "y": 198,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k17",
+     "x": 201,
+     "y": 198,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k18",
+     "x": 227,
+     "y": 198,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k20",
+     "x": 46,
+     "y": 264,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k21",
+     "x": 72,
+     "y": 264,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k22",
+     "x": 98,
+     "y": 264,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k23",
+     "x": 124,
+     "y": 264,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k24",
+     "x": 150,
+     "y": 264,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k25",
+     "x": 176,
+     "y": 264,
+     "w": 25,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "k26",
+     "x": 201,
+     "y": 264,
+     "w": 26,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "shift",
+     "x": 8,
+     "y": 330,
+     "w": 51,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "modo",
+     "x": 62,
+     "y": 330,
+     "w": 51,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "espaco",
+     "x": 116,
+     "y": 330,
+     "w": 89,
+     "h": 61,
+     "sel": false
+    },
+    {
+     "n": "apagar",
+     "x": 208,
+     "y": 330,
+     "w": 57,
+     "h": 61,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "sistema": {
+   "fundo": 24,
+   "press": 25,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Ligada há 3 h 12 min",
+     "botao": null
+    },
+    {
+     "n": "klipper",
+     "x": 20,
+     "y": 73,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "v0.14.0-8",
+     "botao": null
+    },
+    {
+     "n": "moonraker",
+     "x": 20,
+     "y": 109,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "v0.11.0",
+     "botao": null
+    },
+    {
+     "n": "mainsail",
+     "x": 20,
+     "y": 145,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "v2.19.0",
+     "botao": null
+    },
+    {
+     "n": "tela",
+     "x": 20,
+     "y": 181,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "N4 Max - Tela v1.0",
+     "botao": null
+    },
+    {
+     "n": "so",
+     "x": 20,
+     "y": 217,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "Armbian 26.11 · Debian 13",
+     "botao": null
+    },
+    {
+     "n": "temps",
+     "x": 20,
+     "y": 253,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "RK3328 · STM32F401",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 91,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "reiniciar_klipper",
+     "x": 8,
+     "y": 286,
+     "w": 125,
+     "h": 89,
+     "sel": false
+    },
+    {
+     "n": "reiniciar_firmware",
+     "x": 140,
+     "y": 286,
+     "w": 125,
+     "h": 89,
+     "sel": false
+    },
+    {
+     "n": "reiniciar_host",
+     "x": 8,
+     "y": 382,
+     "w": 125,
+     "h": 89,
+     "sel": false
+    },
+    {
+     "n": "desligar",
+     "x": 140,
+     "y": 382,
+     "w": 125,
+     "h": 89,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "ventoinhas": {
+   "fundo": 26,
+   "press": 27,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "O G-code pode mudar ao imprimir",
+     "botao": null
+    },
+    {
+     "n": "peca",
+     "x": 180,
+     "y": 66,
+     "w": 74,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "dir",
+     "ex": "100%",
+     "botao": null
+    },
+    {
+     "n": "placa",
+     "x": 136,
+     "y": 186,
+     "w": 118,
+     "h": 24,
+     "f": 2,
+     "cor": 61277,
+     "al": "dir",
+     "ex": "47° · 100%",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 111,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "peca_desl",
+     "x": 18,
+     "y": 110,
+     "w": 56,
+     "h": 45,
+     "sel": false
+    },
+    {
+     "n": "peca_menos",
+     "x": 78,
+     "y": 110,
+     "w": 56,
+     "h": 45,
+     "sel": false
+    },
+    {
+     "n": "peca_mais",
+     "x": 139,
+     "y": 110,
+     "w": 56,
+     "h": 45,
+     "sel": false
+    },
+    {
+     "n": "peca_max",
+     "x": 199,
+     "y": 110,
+     "w": 56,
+     "h": 45,
+     "sel": false
+    },
+    {
+     "n": "placa_auto",
+     "x": 18,
+     "y": 230,
+     "w": 116,
+     "h": 45,
+     "sel": true
+    },
+    {
+     "n": "placa_max",
+     "x": 139,
+     "y": 230,
+     "w": 116,
+     "h": 45,
+     "sel": false
+    },
+    {
+     "n": "desligar_todas",
+     "x": 8,
+     "y": 296,
+     "w": 257,
+     "h": 45,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "macros": {
+   "fundo": 28,
+   "press": 29,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "1/2  ·  deslize para ver mais",
+     "botao": null
+    },
+    {
+     "n": "nome0",
+     "x": 46,
+     "y": 67,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "CLEAN_NOZZLE",
+     "botao": "macro0"
+    },
+    {
+     "n": "nome1",
+     "x": 46,
+     "y": 119,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "CALIBRAR_INPUT_SHAPER",
+     "botao": "macro1"
+    },
+    {
+     "n": "nome2",
+     "x": 46,
+     "y": 171,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "PARK_PRINT",
+     "botao": "macro2"
+    },
+    {
+     "n": "nome3",
+     "x": 46,
+     "y": 223,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "PA_TORRE",
+     "botao": "macro3"
+    },
+    {
+     "n": "nome4",
+     "x": 46,
+     "y": 275,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "TEST_SPEED",
+     "botao": "macro4"
+    },
+    {
+     "n": "nome5",
+     "x": 46,
+     "y": 327,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "QUERY_PROBE",
+     "botao": "macro5"
+    },
+    {
+     "n": "nome6",
+     "x": 46,
+     "y": 379,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "M600",
+     "botao": "macro6"
+    },
+    {
+     "n": "nome7",
+     "x": 46,
+     "y": 431,
+     "w": 210,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "esq",
+     "ex": "G29",
+     "botao": "macro7"
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 87,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "macro0",
+     "x": 8,
+     "y": 52,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "macro1",
+     "x": 8,
+     "y": 104,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "macro2",
+     "x": 8,
+     "y": 156,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "macro3",
+     "x": 8,
+     "y": 208,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "macro4",
+     "x": 8,
+     "y": 260,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "macro5",
+     "x": 8,
+     "y": 312,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "macro6",
+     "x": 8,
+     "y": 364,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    },
+    {
+     "n": "macro7",
+     "x": 8,
+     "y": 416,
+     "w": 257,
+     "h": 47,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "alerta_cancelar": {
+   "fundo": 30,
+   "press": 31,
+   "textos": [
+    {
+     "n": "linha0",
+     "x": 28,
+     "y": 140,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Suporte_celular_PETG",
+     "botao": null
+    },
+    {
+     "n": "linha1",
+     "x": 28,
+     "y": 159,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "62% concluído",
+     "botao": null
+    },
+    {
+     "n": "linha2",
+     "x": 28,
+     "y": 178,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "A mesa vem para a frente",
+     "botao": null
+    },
+    {
+     "n": "linha3",
+     "x": 28,
+     "y": 197,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "e o aquecimento desliga.",
+     "botao": null
+    },
+    {
+     "n": "linha4",
+     "x": 28,
+     "y": 216,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "",
+     "botao": null
+    },
+    {
+     "n": "linha5",
+     "x": 28,
+     "y": 235,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "nao",
+     "x": 32,
+     "y": 284,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    },
+    {
+     "n": "sim",
+     "x": 32,
+     "y": 334,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "alerta_filamento": {
+   "fundo": 32,
+   "press": 33,
+   "textos": [
+    {
+     "n": "linha0",
+     "x": 28,
+     "y": 140,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "A impressão foi pausada",
+     "botao": null
+    },
+    {
+     "n": "linha1",
+     "x": 28,
+     "y": 159,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "na camada 45.",
+     "botao": null
+    },
+    {
+     "n": "linha2",
+     "x": 28,
+     "y": 178,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Troque o filamento e",
+     "botao": null
+    },
+    {
+     "n": "linha3",
+     "x": 28,
+     "y": 197,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "toque em Retomar.",
+     "botao": null
+    },
+    {
+     "n": "linha4",
+     "x": 28,
+     "y": 216,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "",
+     "botao": null
+    },
+    {
+     "n": "linha5",
+     "x": 28,
+     "y": 235,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "carregar",
+     "x": 32,
+     "y": 284,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    },
+    {
+     "n": "retomar",
+     "x": 32,
+     "y": 334,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "alerta_erro": {
+   "fundo": 34,
+   "press": 35,
+   "textos": [
+    {
+     "n": "linha0",
+     "x": 28,
+     "y": 140,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "O Klipper desligou os motores",
+     "botao": null
+    },
+    {
+     "n": "linha1",
+     "x": 28,
+     "y": 159,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "e o aquecimento.",
+     "botao": null
+    },
+    {
+     "n": "linha2",
+     "x": 28,
+     "y": 178,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Motivo: o bico não aquece",
+     "botao": null
+    },
+    {
+     "n": "linha3",
+     "x": 28,
+     "y": 197,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "como esperado (Heater",
+     "botao": null
+    },
+    {
+     "n": "linha4",
+     "x": 28,
+     "y": 216,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "extruder not heating at",
+     "botao": null
+    },
+    {
+     "n": "linha5",
+     "x": 28,
+     "y": 235,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "expected rate)",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "detalhes",
+     "x": 32,
+     "y": 284,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    },
+    {
+     "n": "reiniciar",
+     "x": 32,
+     "y": 334,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "splash": {
+   "fundo": 37,
+   "press": 37,
+   "textos": [
+    {
+     "n": "msg",
+     "x": 16,
+     "y": 330,
+     "w": 240,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "centro",
+     "ex": "Iniciando…",
+     "botao": null
+    }
+   ],
+   "botoes": [],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "zoffset": {
+   "fundo": 38,
+   "press": 39,
+   "textos": [
+    {
+     "n": "info",
+     "x": 8,
+     "y": 30,
+     "w": 256,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "esq",
+     "ex": "Bico sobre o centro da mesa",
+     "botao": null
+    },
+    {
+     "n": "z",
+     "x": 18,
+     "y": 176,
+     "w": 236,
+     "h": 40,
+     "f": 3,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "1,340",
+     "botao": null
+    },
+    {
+     "n": "zsalvo",
+     "x": 18,
+     "y": 218,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "centro",
+     "ex": "Salvo: 1,340 mm",
+     "botao": null
+    },
+    {
+     "n": "msg",
+     "x": 18,
+     "y": 238,
+     "w": 236,
+     "h": 16,
+     "f": 0,
+     "cor": 36020,
+     "al": "centro",
+     "ex": "Aguardando o probe…",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "voltar",
+     "x": 2,
+     "y": 2,
+     "w": 160,
+     "h": 25,
+     "sel": false
+    },
+    {
+     "n": "z_baixar",
+     "x": 8,
+     "y": 270,
+     "w": 125,
+     "h": 59,
+     "sel": false
+    },
+    {
+     "n": "z_subir",
+     "x": 140,
+     "y": 270,
+     "w": 125,
+     "h": 59,
+     "sel": false
+    },
+    {
+     "n": "passo0",
+     "x": 8,
+     "y": 356,
+     "w": 61,
+     "h": 35,
+     "sel": false
+    },
+    {
+     "n": "passo1",
+     "x": 73,
+     "y": 356,
+     "w": 61,
+     "h": 35,
+     "sel": true
+    },
+    {
+     "n": "passo2",
+     "x": 139,
+     "y": 356,
+     "w": 61,
+     "h": 35,
+     "sel": false
+    },
+    {
+     "n": "passo3",
+     "x": 204,
+     "y": 356,
+     "w": 61,
+     "h": 35,
+     "sel": false
+    },
+    {
+     "n": "cancelar",
+     "x": 8,
+     "y": 404,
+     "w": 125,
+     "h": 67,
+     "sel": false
+    },
+    {
+     "n": "aceitar",
+     "x": 140,
+     "y": 404,
+     "w": 125,
+     "h": 67,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  },
+  "alerta_z": {
+   "fundo": 40,
+   "press": 41,
+   "textos": [
+    {
+     "n": "linha0",
+     "x": 28,
+     "y": 140,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Durante a impressão o bico",
+     "botao": null
+    },
+    {
+     "n": "linha1",
+     "x": 28,
+     "y": 159,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "foi ajustado em +0,050 mm.",
+     "botao": null
+    },
+    {
+     "n": "linha2",
+     "x": 28,
+     "y": 178,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Z-offset passa de 1,340",
+     "botao": null
+    },
+    {
+     "n": "linha3",
+     "x": 28,
+     "y": 197,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "para 1,290 mm.",
+     "botao": null
+    },
+    {
+     "n": "linha4",
+     "x": 28,
+     "y": 216,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Salvar reinicia o Klipper",
+     "botao": null
+    },
+    {
+     "n": "linha5",
+     "x": 28,
+     "y": 235,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "por alguns segundos.",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "descartar",
+     "x": 32,
+     "y": 284,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    },
+    {
+     "n": "salvar",
+     "x": 32,
+     "y": 334,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
+  }
+ },
+ "fontes": {
+  "0": {
+   "altura": 16,
+   "larguras": {
+    " ": 3.53,
+    "!": 4.02,
+    "\"": 6.54,
+    "#": 8.44,
+    "$": 8.54,
+    "%": 13.13,
+    "&": 8.64,
+    "'": 4.14,
+    "(": 4.88,
+    ")": 4.88,
+    "*": 6.88,
+    "+": 8.82,
+    ",": 4.01,
+    "-": 6.11,
+    ".": 4.01,
+    "/": 4.89,
+    "0": 8.53,
+    "1": 5.48,
+    "2": 8.15,
+    "3": 8.29,
+    "4": 8.68,
+    "5": 7.97,
+    "6": 8.33,
+    "7": 7.55,
+    "8": 8.32,
+    "9": 8.33,
+    ":": 4.01,
+    ";": 4.17,
+    "<": 8.82,
+    "=": 8.82,
+    ">": 8.82,
+    "?": 6.97,
+    "@": 12.98,
+    "A": 9.37,
+    "B": 8.68,
+    "C": 9.69,
+    "D": 9.54,
+    "E": 7.97,
+    "F": 7.79,
+    "G": 9.88,
+    "H": 9.84,
+    "I": 3.6,
+    "J": 7.6,
+    "K": 9.09,
+    "L": 7.47,
+    "M": 12.06,
+    "N": 10.0,
+    "O": 10.14,
+    "P": 8.48,
+    "Q": 10.16,
+    "R": 8.56,
+    "S": 8.54,
+    "T": 8.63,
+    "U": 9.79,
+    "V": 9.37,
+    "W": 13.26,
+    "X": 9.26,
+    "Y": 9.2,
+    "Z": 8.47,
+    "[": 4.88,
+    "\\": 4.89,
+    "]": 4.88,
+    "^": 6.3,
+    "_": 6.12,
+    "`": 4.45,
+    "a": 7.51,
+    "b": 8.17,
+    "c": 7.63,
+    "d": 8.17,
+    "e": 7.77,
+    "f": 5.02,
+    "g": 8.19,
+    "h": 7.95,
+    "i": 3.33,
+    "j": 3.33,
+    "k": 7.39,
+    "l": 3.33,
+    "m": 11.74,
+    "n": 7.95,
+    "o": 7.98,
+    "p": 8.17,
+    "q": 8.17,
+    "r": 5.11,
+    "s": 7.12,
+    "t": 4.5,
+    "u": 7.95,
+    "v": 7.6,
+    "w": 10.96,
+    "x": 7.36,
+    "y": 7.6,
+    "z": 7.39,
+    "{": 5.82,
+    "|": 4.57,
+    "}": 5.82,
+    "~": 8.82,
+    "Á": 9.37,
+    "À": 9.37,
+    "Â": 9.37,
+    "Ã": 9.37,
+    "É": 7.97,
+    "Ê": 7.97,
+    "Í": 3.6,
+    "Ó": 10.14,
+    "Ô": 10.14,
+    "Õ": 10.14,
+    "Ú": 9.79,
+    "Ü": 9.79,
+    "Ç": 9.69,
+    "á": 7.51,
+    "à": 7.51,
+    "â": 7.51,
+    "ã": 7.51,
+    "é": 7.77,
+    "ê": 7.77,
+    "í": 3.33,
+    "ó": 7.98,
+    "ô": 7.98,
+    "õ": 7.98,
+    "ú": 7.95,
+    "ü": 7.95,
+    "ç": 7.63,
+    "°": 6.04,
+    "●": 12.08,
+    "•": 7.05,
+    "·": 4.01,
+    "…": 12.03,
+    "×": 8.82,
+    "–": 6.61,
+    "—": 13.22
+   }
+  },
+  "1": {
+   "altura": 56,
+   "larguras": {
+    "0": 31.2,
+    "1": 19.95,
+    "2": 29.15,
+    "3": 29.87,
+    "4": 31.3,
+    "5": 28.79,
+    "6": 30.05,
+    "7": 26.91,
+    "8": 30.12,
+    "9": 30.05,
+    "-": 21.65,
+    "+": 31.41,
+    ".": 15.45,
+    ",": 15.45,
+    ":": 15.45,
+    "%": 47.0,
+    "°": 21.26,
+    " ": 10.96,
+    "/": 17.96
+   }
+  },
+  "2": {
+   "altura": 24,
+   "larguras": {
+    " ": 4.7,
+    "!": 6.7,
+    "\"": 10.94,
+    "#": 12.87,
+    "$": 12.98,
+    "%": 20.15,
+    "&": 13.33,
+    "'": 6.72,
+    "(": 7.47,
+    ")": 7.47,
+    "*": 11.09,
+    "+": 13.46,
+    ",": 6.62,
+    "-": 9.28,
+    ".": 6.62,
+    "/": 7.7,
+    "0": 13.38,
+    "1": 8.55,
+    "2": 12.49,
+    "3": 12.8,
+    "4": 13.41,
+    "5": 12.34,
+    "6": 12.88,
+    "7": 11.54,
+    "8": 12.91,
+    "9": 12.88,
+    ":": 6.62,
+    ";": 6.8,
+    "<": 13.46,
+    "=": 13.46,
+    ">": 13.46,
+    "?": 11.1,
+    "@": 20.15,
+    "A": 14.81,
+    "B": 13.12,
+    "C": 14.67,
+    "D": 14.32,
+    "E": 12.05,
+    "F": 11.64,
+    "G": 14.89,
+    "H": 14.82,
+    "I": 5.57,
+    "J": 11.59,
+    "K": 14.27,
+    "L": 11.21,
+    "M": 18.48,
+    "N": 15.11,
+    "O": 15.28,
+    "P": 12.85,
+    "Q": 15.41,
+    "R": 13.03,
+    "S": 12.98,
+    "T": 13.24,
+    "U": 14.52,
+    "V": 14.81,
+    "W": 20.58,
+    "X": 14.64,
+    "Y": 14.49,
+    "Z": 13.17,
+    "[": 7.47,
+    "\\": 7.7,
+    "]": 7.47,
+    "^": 9.66,
+    "_": 9.44,
+    "`": 7.24,
+    "a": 11.52,
+    "b": 12.5,
+    "c": 11.67,
+    "d": 12.5,
+    "e": 11.81,
+    "f": 7.89,
+    "g": 12.53,
+    "h": 12.35,
+    "i": 5.38,
+    "j": 5.38,
+    "k": 11.51,
+    "l": 5.38,
+    "m": 18.1,
+    "n": 12.35,
+    "o": 12.16,
+    "p": 12.5,
+    "q": 12.5,
+    "r": 8.08,
+    "s": 11.11,
+    "t": 7.27,
+    "u": 12.35,
+    "v": 11.89,
+    "w": 16.86,
+    "x": 11.51,
+    "y": 11.94,
+    "z": 11.36,
+    "{": 9.3,
+    "|": 7.37,
+    "}": 9.3,
+    "~": 13.46,
+    "Á": 14.81,
+    "À": 14.81,
+    "Â": 14.81,
+    "Ã": 14.81,
+    "É": 12.05,
+    "Ê": 12.05,
+    "Í": 5.57,
+    "Ó": 15.28,
+    "Ô": 15.28,
+    "Õ": 15.28,
+    "Ú": 14.52,
+    "Ü": 14.52,
+    "Ç": 14.67,
+    "á": 11.52,
+    "à": 11.52,
+    "â": 11.52,
+    "ã": 11.52,
+    "é": 11.81,
+    "ê": 11.81,
+    "í": 5.38,
+    "ó": 12.16,
+    "ô": 12.16,
+    "õ": 12.16,
+    "ú": 12.35,
+    "ü": 12.35,
+    "ç": 11.67,
+    "°": 9.11,
+    "●": 18.13,
+    "•": 9.4,
+    "·": 6.62,
+    "…": 19.87,
+    "×": 13.46,
+    "–": 9.92,
+    "—": 19.83
+   }
+  },
+  "3": {
+   "altura": 40,
+   "larguras": {
+    "0": 22.29,
+    "1": 14.26,
+    "2": 20.82,
+    "3": 21.34,
+    "4": 22.35,
+    "5": 20.56,
+    "6": 21.47,
+    "7": 19.22,
+    "8": 21.52,
+    "9": 21.47,
+    "-": 15.46,
+    "+": 22.44,
+    ".": 11.04,
+    ",": 11.04,
+    ":": 11.04,
+    "%": 33.57,
+    "°": 15.19,
+    " ": 7.83,
+    "/": 12.83
+   }
+  }
+ },
+ "cores": {
+  "texto": 61277,
+  "apagado": 36020,
+  "ok": 16049,
+  "quente": 64329,
+  "ciano": 9783,
+  "perigo": 57929,
+  "aviso": 65063,
+  "painel": 6372,
+  "painel2": 8485,
+  "fundo": 2178,
+  "linha": 12711
+ },
+ "extras": {
+  "imagem": 36,
+  "sprites": {
+   "retomar": {
+    "x": 0,
+    "y": 0,
+    "w": 125,
+    "h": 47
+   },
+   "retomar_press": {
+    "x": 0,
+    "y": 60,
+    "w": 125,
+    "h": 47
+   }
+  }
+ }
+}

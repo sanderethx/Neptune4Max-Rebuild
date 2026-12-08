@@ -1,0 +1,75 @@
+{
+    "compatible_printers": [
+        "Elegoo Neptune 4 Max 0.4 - Sander-N4Max"
+    ],
+    "compatible_prints": [
+        "0.12mm Fine @N4Max PLA - Sander-N4Max",
+        "0.16mm Optimal @N4Max PLA - Sander-N4Max",
+        "0.20mm Standard @N4Max PLA - Sander-N4Max",
+        "0.20mm Strength @N4Max PLA - Sander-N4Max",
+        "0.24mm Draft @N4Max PLA - Sander-N4Max",
+        "0.28mm Extra Draft @N4Max PLA - Sander-N4Max"
+    ],
+    "cool_plate_temp": [
+        "40"
+    ],
+    "cool_plate_temp_initial_layer": [
+        "45"
+    ],
+    "default_filament_colour": [
+        "#FFFFFF"
+    ],
+    "eng_plate_temp": [
+        "60"
+    ],
+    "eng_plate_temp_initial_layer": [
+        "60"
+    ],
+    "filament_max_volumetric_speed": [
+        "16"
+    ],
+    "filament_settings_id": [
+        "Elegoo PLA+ - Sander-N4Max"
+    ],
+    "filament_type": [
+        "PLA"
+    ],
+    "filament_vendor": [
+        "Elegoo"
+    ],
+    "from": "User",
+    "hot_plate_temp": [
+        "60"
+    ],
+    "hot_plate_temp_initial_layer": [
+        "60"
+    ],
+    "inherits": "Elegoo PLA+ @EN4 Series",
+    "name": "Elegoo PLA+ - Sander-N4Max",
+    "nozzle_temperature": [
+        "220"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "225"
+    ],
+    "supertack_plate_temp": [
+        "60"
+    ],
+    "supertack_plate_temp_initial_layer": [
+        "60"
+    ],
+    "textured_cool_plate_temp": [
+        "60"
+    ],
+    "textured_cool_plate_temp_initial_layer": [
+        "60"
+    ],
+    "textured_plate_temp": [
+        "60"
+    ],
+    "textured_plate_temp_initial_layer": [
+        "60"
+    ],
+    "type": "filament",
+    "version": "2.4.0.15"
+}

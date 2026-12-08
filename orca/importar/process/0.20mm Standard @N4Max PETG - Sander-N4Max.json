@@ -1,0 +1,28 @@
+{
+    "brim_type": "no_brim",
+    "compatible_printers": [
+        "Elegoo Neptune 4 Max 0.4 - Sander-N4Max"
+    ],
+    "default_acceleration": "2000",
+    "elefant_foot_compensation": "0.1",
+    "exclude_object": "1",
+    "from": "User",
+    "gcode_label_objects": "1",
+    "inherits": "0.20mm Standard @Elegoo N4Max 0.4 nozzle",
+    "initial_layer_acceleration": "500",
+    "inner_wall_acceleration": "2000",
+    "name": "0.20mm Standard @N4Max PETG - Sander-N4Max",
+    "outer_wall_acceleration": "1500",
+    "print_settings_id": "0.20mm Standard @N4Max PETG - Sander-N4Max",
+    "seam_slope_type": "external",
+    "support_bottom_z_distance": "0.25",
+    "support_interface_spacing": "0.4",
+    "support_interface_top_layers": "2",
+    "support_object_xy_distance": "0.6",
+    "support_top_z_distance": "0.25",
+    "top_surface_acceleration": "1500",
+    "travel_acceleration": "2000",
+    "travel_speed": "300",
+    "type": "process",
+    "version": "2.4.0.15"
+}

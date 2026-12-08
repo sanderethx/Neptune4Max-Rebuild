@@ -1,0 +1,69 @@
+{
+    "auxiliary_fan": "0",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]",
+    "change_filament_gcode": "M600",
+    "default_bed_type": "Cool Plate",
+    "default_filament_profile": [
+        "Elegoo PLA+ - Sander-N4Max"
+    ],
+    "default_print_profile": "0.20mm Standard @N4Max PLA - Sander-N4Max",
+    "from": "User",
+    "host_type": "moonraker",
+    "inherits": "Elegoo Neptune 4 Max 0.4 nozzle",
+    "layer_change_gcode": "SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}\n;AFTER_LAYER_CHANGE\n;[layer_z]",
+    "machine_end_gcode": "END_PRINT",
+    "machine_max_acceleration_extruding": [
+        "2000",
+        "1000"
+    ],
+    "machine_max_acceleration_retracting": [
+        "2000",
+        "1000"
+    ],
+    "machine_max_acceleration_travel": [
+        "2000",
+        "1000"
+    ],
+    "machine_max_acceleration_x": [
+        "2000",
+        "1000"
+    ],
+    "machine_max_acceleration_y": [
+        "2000",
+        "1000"
+    ],
+    "machine_max_acceleration_z": [
+        "100",
+        "100"
+    ],
+    "machine_max_speed_x": [
+        "500",
+        "200"
+    ],
+    "machine_max_speed_y": [
+        "500",
+        "200"
+    ],
+    "machine_max_speed_z": [
+        "10",
+        "10"
+    ],
+    "machine_pause_gcode": "PAUSE",
+    "machine_start_gcode": "SET_PRINT_STATS_INFO TOTAL_LAYER_COUNT={total_layer_count}\nSTART_PRINT BED={bed_temperature_initial_layer_single} EXTRUDER={nozzle_temperature_initial_layer[0]} MATERIAL={filament_type[0]} ETAPAS=1\n_INICIO_MESA\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_HOME\n_INICIO_MALHA\n_INICIO_BICO\n_INICIO_FIM",
+    "name": "Elegoo Neptune 4 Max 0.4 - Sander-N4Max",
+    "print_host": "192.168.1.100",
+    "printer_settings_id": "Elegoo Neptune 4 Max 0.4 - Sander-N4Max",
+    "retract_lift_below": [
+        "478"
+    ],
+    "support_air_filtration": "0",
+    "support_multi_bed_types": "1",
+    "type": "machine",
+    "version": "2.4.0.15",
+    "z_hop": [
+        "0.4"
+    ],
+    "z_hop_types": [
+        "Auto Lift"
+    ]
+}

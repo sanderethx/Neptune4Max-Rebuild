@@ -1,0 +1,18 @@
+[Unit]
+Description=Neptune 4 Max: programa da tela TJC (n4max-tela)
+After=moonraker.service
+Wants=moonraker.service
+
+[Service]
+Type=simple
+User=mks
+Group=mks
+SupplementaryGroups=dialout netdev
+WorkingDirectory=/home/mks/n4max/tela/cliente
+ExecStart=/home/mks/klippy-env/bin/python -u /home/mks/n4max/tela/cliente/n4maxtela.py
+Restart=always
+RestartSec=3
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

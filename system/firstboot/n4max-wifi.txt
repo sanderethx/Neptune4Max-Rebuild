@@ -1,0 +1,10 @@
+# Wi-Fi da Elegoo Neptune 4 Max
+#
+# Preencha SSID e SENHA, salve e ligue a impressora com o cartão.
+# A impressora se conecta sozinha e APAGA a senha deste arquivo.
+# Para trocar de rede depois, preencha de novo e reinicie.
+#
+# PAIS: código de 2 letras do país (canais permitidos), ex.: BR, US, PT
+SSID=
+SENHA=
+PAIS=BR
