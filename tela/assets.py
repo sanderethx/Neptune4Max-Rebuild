@@ -517,7 +517,7 @@ def ventoinhas(p):
     p.box(8, 172, 256, 112)
     p.ic_fan(30, 196, 22, A)
     p.label(52, 182, "Placa", "s", 12.5)
-    p.label(52, 202, "Liga acima de 45 °C", "r", 9, fill=MUTED)
+    p.label(52, 202, "De 30% a 100%", "r", 9, fill=MUTED)
     p.t("placa", 136, 186, 118, 24, 2, TEXT, "dir", "47° · 100%")
     for j, (sn, lab) in enumerate((("auto", "Automática"), ("max", "Sempre ligada"))):
         bx = 18 + j * 121
