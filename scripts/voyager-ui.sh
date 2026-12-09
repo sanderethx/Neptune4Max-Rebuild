@@ -1,7 +1,7 @@
 #!/bin/bash
-# Instala a Voyager UI (github.com/ozancs/voyager-ui) na porta 1977, ao lado do
-# Mainsail, como na TwoTrees SK1. Versão fixa e conferida (a mesma auditada na
-# SK1); depois o Moonraker atualiza pelo [update_manager voyager-ui].
+# Instala a Voyager UI (github.com/ozancs/voyager-ui) como interface web única,
+# na porta 80, e retira o Mainsail. Versão fixa e conferida (a mesma auditada na
+# TwoTrees SK1); depois o Moonraker atualiza pelo [update_manager voyager-ui].
 #
 # Uso (na impressora): sudo bash ~/n4max/scripts/voyager-ui.sh
 set -euo pipefail
@@ -23,9 +23,13 @@ if [ ! -f $H/voyager-ui/index.html ]; then
     rm -rf "$TMP"
 fi
 echo "Voyager UI: $(grep -o '"version":"[^"]*"' $H/voyager-ui/release_info.json)"
+chmod 755 $H          # nginx (www-data) precisa ler ~/voyager-ui
 
+# Mainsail sai: o site dele ocupava a porta 80
+rm -f /etc/nginx/sites-enabled/mainsail /etc/nginx/sites-available/mainsail /etc/nginx/sites-enabled/default
 install -m 644 "$REPO/scripts/nginx-voyager-ui.conf" /etc/nginx/sites-available/voyager-ui
 ln -sfn /etc/nginx/sites-available/voyager-ui /etc/nginx/sites-enabled/voyager-ui
 nginx -t
 systemctl reload nginx
-echo "Pronto: http://$(hostname -I | awk '{print $1}'):1977/"
+rm -rf $H/mainsail
+echo "Pronto: http://$(hostname -I | awk '{print $1}')/"

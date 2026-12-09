@@ -17,7 +17,7 @@ systemctl daemon-reload
 systemctl enable n4max-tela.service
 systemctl restart n4max-tela.service
 
-# Moonraker: permite reiniciar o serviço pelo Mainsail
+# Moonraker: permite reiniciar o serviço pela interface web
 if [ -f "$ASVC" ] && ! grep -qx n4max-tela "$ASVC"; then
     echo n4max-tela >> "$ASVC"
     chown mks:mks "$ASVC"

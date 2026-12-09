@@ -15,7 +15,7 @@ for s in cups.service cups-browsed.service brltty.service bluetooth.service \
     fi
 done
 # Atualizações automáticas desligadas de propósito: um "apt upgrade" no meio de
-# uma impressão pode reiniciar serviços. Atualizar pelo Mainsail, com a
+# uma impressão pode reiniciar serviços. Atualizar pela interface web (Voyager), com a
 # impressora parada.
 
 # Logs do sistema: persistentes, configurados por system/logs-watchdog.sh

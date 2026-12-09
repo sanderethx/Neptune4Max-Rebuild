@@ -481,7 +481,7 @@ def ic_backspace(p, cx, cy, t, c):
 def sistema(p):
     p.topo("Sistema", "Ligada há 3 h 12 min")
     info = (("klipper", "Klipper", "v0.14.0-8"), ("moonraker", "Moonraker", "v0.11.0"),
-            ("mainsail", "Mainsail", "v2.19.0"), ("tela", "Tela", "N4 Max - Tela v1.0"),
+            ("voyager", "Voyager UI", "v0.38.78"), ("tela", "Tela", "N4 Max - Tela v1.0"),
             ("so", "Sistema", "Armbian 26.11 · Debian 13"), ("temps", "Processadores", "RK3328 · STM32F401"))
     p.box(8, 52, 256, 226)
     for k, (n, lab, val) in enumerate(info):
@@ -594,7 +594,7 @@ def splash(p):
     x0 = cx - (w1 + w2) / 2
     p.text(x0, 236, "N4 ", f, anchor="lm")
     p.text(x0 + w1, 236, "MAX", f, fill=A, anchor="lm")
-    p.label(cx, 266, "Klipper  ·  Moonraker  ·  Mainsail", "m", 10, fill=MUTED, anchor="mm")
+    p.label(cx, 266, "Klipper  ·  Moonraker  ·  Voyager", "m", 10, fill=MUTED, anchor="mm")
     # a barra de carregamento é desenhada (animada) pelo cliente: não vai na imagem
     p.t("msg", 16, 330, W - 32, 16, 0, MUTED, "centro", "Iniciando…")
     p.label(W / 2, 460, "By Sander Ethx", "s", 10, fill=mix(MUTED, A, .35), anchor="mm")
@@ -844,7 +844,7 @@ def main():
     avisos += sorted({f"  minúscula: {m}" for m in MINUSCULAS})
     avisos += [f"  minúscula: {p}.{t['n']}: '{t['ex']}'" for p, v in layout["paginas"].items()
                for t in v["textos"] if t["ex"][:1].islower() and p != "teclado"
-               and t["n"] not in ("klipper", "moonraker", "mainsail")
+               and t["n"] not in ("klipper", "moonraker", "voyager")
                and not t["n"].startswith("linha")]   # continuação de frase nos alertas
     print("\n".join(avisos) if avisos else "todos os textos cabem")
 

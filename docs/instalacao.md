@@ -47,7 +47,7 @@ sudo reboot
 ```
 
 O `install.sh` copia o repositório para `/home/mks/n4max` e instala Klipper
-(master), MCU Linux (`klipper-mcu`), Moonraker (última tag), Mainsail, a config
+(master), MCU Linux (`klipper-mcu`), Moonraker (última tag), Voyager UI (porta 80), a config
 provisória (`config/`), registros persistentes + watchdog e `harden.sh`
 (SSH só por chave quando `keys/authorized_keys` existe).
 

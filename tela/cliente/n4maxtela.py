@@ -30,7 +30,7 @@ END = b"\xff\xff\xff"
 TW_CAB = bytes.fromhex("3aa1bb447ffffe")      # cabeçalho dos pacotes do twfile
 # textos com dados do usuário ou versões, que ficam como vieram (nome de arquivo, rede,
 # macro, IP, senha, teclas, versões)
-LIVRE = re.compile(r"^(ip|arquivo|nome\d?|senha|titulo|modo_txt|t\d\d|klipper|moonraker|mainsail|linha[1-9])$")
+LIVRE = re.compile(r"^(ip|arquivo|nome\d?|senha|titulo|modo_txt|t\d\d|klipper|moonraker|voyager|linha[1-9])$")
 GCODES = os.path.expanduser("~/printer_data/gcodes")
 ESTADO = os.path.expanduser("~/printer_data/n4max-tela.json")   # ajuste de Z ainda não salvo
 LETREIRO_PAUSA, LETREIRO_PASSO, LETREIRO_TICK = 1.5, 0.2, 0.125   # textos que não cabem (s)
@@ -969,7 +969,7 @@ class App:
         self.barra("bico_barra", cur / alvo if alvo else 0)
         self.texto("sensor_txt", "Sensor: ligado" if s.get("enabled") else "Sensor: desligado",
                    "ok" if s.get("enabled") else "apagado")
-        # aquecimento escolhido aqui foi mudado por fora (Temperaturas, Mainsail, macro):
+        # aquecimento escolhido aqui foi mudado por fora (Temperaturas, interface web, macro):
         # a página deixa de considerar o material ativo
         if self.material is not None and abs(alvo - MATERIAIS[self.material][1]) > 0.5 \
                 and time.monotonic() - self.mat_uso > 3:      # 3 s: o Klipper ainda não informou o alvo novo
@@ -1003,7 +1003,7 @@ class App:
         h, m = divmod(int(up) // 60, 60)
         self.texto("info", *self.info(f"ligada há {h} h {m} min"))
         v = self.versoes
-        for n in ("klipper", "moonraker", "mainsail"):
+        for n in ("klipper", "moonraker", "voyager"):
             self.texto(n, v.get(n, "—"))
         self.texto("tela", "N4 Max - Tela v1.0")
         self.texto("so", self.so)
@@ -1014,8 +1014,9 @@ class App:
         self.versoes = {}
         try:
             r = await self.mr.chama("machine.update.status")
-            for n in ("klipper", "moonraker", "mainsail"):
-                vi = r.get("version_info", {}).get(n, {})
+            # slot da tela -> nome no update_manager do Moonraker
+            for n, um in (("klipper", "klipper"), ("moonraker", "moonraker"), ("voyager", "voyager-ui")):
+                vi = r.get("version_info", {}).get(um, {})
                 self.versoes[n] = re.sub(r"-0$", "", vi.get("version") or vi.get("full_version_string", "—"))
         except Exception:
             pass
@@ -1675,7 +1676,7 @@ def main():
     ap.add_argument("-v", action="store_true")
     a = ap.parse_args()
     logging.basicConfig(level=logging.DEBUG if a.v else logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    # log próprio em printer_data/logs (aparece no Mainsail e sobrevive a reinícios)
+    # log próprio em printer_data/logs (aparece na interface web e sobrevive a reinícios)
     try:
         from logging.handlers import RotatingFileHandler
         fh = RotatingFileHandler(os.path.expanduser("~/printer_data/logs/n4max-tela.log"),

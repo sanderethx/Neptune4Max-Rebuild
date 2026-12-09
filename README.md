@@ -2,7 +2,7 @@
 
 Tudo o que é preciso para reinstalar e manter a Neptune 4 Max (placa ZNP-K1
 V2.0, cabeçote por cabo flat) com Armbian (Debian 13), Klipper, Moonraker e
-Mainsail atuais, e uma tela própria e aberta em retrato (`n4max-tela`). Só
+a Voyager UI como interface web, e uma tela própria e aberta em retrato (`n4max-tela`). Só
 componentes nativos do Klipper/Moonraker ou de código aberto: nada fechado de
 fábrica e nenhuma extensão do Klipper fora do repositório oficial.
 
@@ -12,7 +12,7 @@ mesma base (RK3328 "MKS PI"), mesmas macros e o mesmo método.
 | Pasta | Conteúdo |
 |---|---|
 | `system/` | Overlay da placa (`n4max.dts`: Wi-Fi AP6212, SPI0 dos 2 acelerômetros), Wi-Fi do primeiro boot, logs persistentes + watchdog, CPU fixa |
-| `scripts/` | `build_image.py` (imagem do eMMC), `install.sh`, `harden.sh`, nginx do Mainsail |
+| `scripts/` | `build_image.py` (imagem do eMMC), `install.sh`, `harden.sh`, `voyager-ui.sh` + nginx da Voyager UI |
 | `firmware/` | Configs e `build_fw.sh`: STM32, MCU Linux (acelerômetros e luzes) e Katapult |
 | `config/` | `printer.cfg` dividido por assunto (`n4max/`) + macros (`macros/`) + `moonraker.conf` |
 | `tela/` | Gerador das imagens em retrato (`assets.py`), projeto do editor TJC, cliente `cliente/n4maxtela.py` (serviço `n4max-tela`), `tjc_upload.py` |
@@ -37,7 +37,8 @@ Começar por `docs/instalacao.md`.
 
 - **Sistema:** Armbian oficial `mkspi` (Debian 13, kernel 6.18), gravado direto
   no eMMC; Wi-Fi configurado por arquivo no `/boot` (a senha é apagada no 1º boot).
-- **Klipper/Moonraker/Mainsail:** upstream, sem modificações; Fluidd, câmera e a
+- **Klipper/Moonraker:** upstream, sem modificações. Interface web: Voyager UI
+  (versão fixa conferida pelo SHA-256, porta 80); Mainsail, Fluidd, câmera e a
   recuperação de queda de energia da Elegoo foram retirados.
 - **STM32:** Katapult no lugar do bootloader da Elegoo (instalado uma vez pelo
   cartão SD da placa); depois o Klipper é atualizado pela serial, sem abrir a
