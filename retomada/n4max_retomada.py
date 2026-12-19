@@ -284,7 +284,7 @@ class Malha:
 
 def malha_da_impressao(est):
     bm = est.get("malha") or {}
-    if bm.get("probed_matrix") and bm.get("mesh_min"):
+    if bm.get("probed_matrix") and bm["probed_matrix"][0] and bm.get("mesh_min"):
         return Malha(bm["probed_matrix"], *bm["mesh_min"], *bm["mesh_max"])
     return None
 
@@ -398,6 +398,9 @@ def gera(est, maq, saida_dir=None):
 
     bico = est.get("alvo_bico") or st["bico"] or float(st["start_print"].get("EXTRUDER", 0) or 0)
     mesa = est.get("alvo_mesa") or st["mesa"] or float(st["start_print"].get("BED", 0) or 0)
+    fria = str(st["start_print"].get("PLACA_FRIA", "0")) == "1"
+    if fria:
+        mesa = 0.0                               # Cool Plate: a mesa nunca aquece
     if not bico:
         raise RuntimeError("temperatura do bico desconhecida")
     z_topo = max(est.get("z_max", 0.0), z_res, st["z_camada"] or 0)
@@ -426,7 +429,12 @@ def gera(est, maq, saida_dir=None):
         a(f"SET_PRINT_STATS_INFO TOTAL_LAYER_COUNT={st['total']}")
     if st["camada"]:
         a(f"SET_PRINT_STATS_INFO CURRENT_LAYER={st['camada']}")
-    a("M118 Retomada: aquecendo a mesa")
+    if fria:
+        # mesmo bloqueio do START_PRINT: M140/M190 do resto do arquivo ficam ignorados
+        a("SET_GCODE_VARIABLE MACRO=_INICIO VARIABLE=placa_fria VALUE=1")
+        a("M118 Retomada: placa fria, mesa desligada")
+    else:
+        a("M118 Retomada: aquecendo a mesa")
     a(f"M140 S{mesa:g}")
     a(f"M104 S{min(BICO_ESPERA, bico):g}")
     a(f"SET_KINEMATIC_POSITION Z={z_topo:.3f}")
@@ -434,8 +442,8 @@ def gera(est, maq, saida_dir=None):
     a(f"G1 Z{z_topo + sobe:.3f} F300")
     a("G28 X Y")
     a(f"G1 X{bx:.2f} Y{by:.2f} F6000")
-    a(f"M190 S{mesa:g}")
     if mesa > 0:
+        a(f"M190 S{mesa:g}")
         a(f"M118 Retomada: mesa estabilizando {ESPERA_MESA // 60} min")
         a(f"G4 P{ESPERA_MESA * 1000}")
     a("PROBE SAMPLES=1")
@@ -591,7 +599,7 @@ def servico():
                 z = gm["gcode_position"][2]
                 est.update(
                     posicao=pos, hora=time.strftime("%Y-%m-%d %H:%M:%S"),
-                    z_max=max(est.get("z_max", 0.0), z) if estado == "printing" else est.get("z_max", 0.0),
+                    z_max=max(est.get("z_max", 0.0), z),   # posição física (inclui a subida do PAUSE)
                     offset_z=gm["homing_origin"][2], velocidade=gm["speed_factor"],
                     fluxo=gm["extrude_factor"],
                     alvo_bico=s["extruder"]["target"] or est.get("alvo_bico"),
