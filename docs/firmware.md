@@ -35,6 +35,29 @@ não responde. A 1ª gravação do Klipper então precisa de um destes caminhos:
 
 ## 2. Klipper (pela serial, sempre que atualizar o Klipper)
 
+### Automático: serviço n4max-atualiza-mcus
+
+Um comando compila e grava as duas "placas" (STM32 pelo Katapult e o MCU Linux
+`klipper_mcu`) e religa o Klipper: `bash ~/n4max/firmware/atualiza_mcus.sh`.
+O serviço `n4max-atualiza-mcus` (`firmware/n4max_atualiza_mcus.py`, usuário mks) roda
+esse script sozinho:
+
+- **Depois de atualizar o Klipper pela Voyager**: quando a versão do host fica diferente
+  da das placas por 1 min, ele grava as duas, mas só com a impressora parada, sem aquecer e
+  sem outra atualização em curso.
+- **Macro `ATUALIZAR_PLACAS`** (`config/macros/atualiza-placas.cfg`): pede a gravação na
+  hora. Ela recusa se houver uma impressão em andamento ou pausada.
+
+O `klipper_mcu` fica em `/usr/local/bin` (root): quem o instala é o serviço root
+`n4max-mcu-linux`, e o mks só pode iniciá-lo (`/etc/sudoers.d/n4max-mcu-linux`, sem senha,
+só esse comando). A gravação demora uns 3 min, com o Klipper desligado. O resultado
+aparece no console (`n4max-atualiza: placas gravadas ...`) e em `logs/atualiza-mcus.log`.
+Se falhar, ele não tenta de novo sozinho para a mesma versão: repita pela macro.
+Instalação: `sudo bash ~/n4max/firmware/instalar_servico.sh`;
+diagnóstico sem gravar: `python3 ~/n4max/firmware/n4max_atualiza_mcus.py --status`.
+
+### Manual
+
 ```bash
 ~/n4max/firmware/build_fw.sh mainboard
 sudo systemctl stop klipper

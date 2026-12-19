@@ -1,0 +1,11 @@
+[Unit]
+Description=Neptune 4 Max: desliga o repouso profundo da CPU (cpu-sleep) contra travamentos (cpuidle-raso)
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/cpuidle/state1/disable; do echo 1 > "$f"; done'
+ExecStop=/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/cpuidle/state1/disable; do echo 0 > "$f"; done'
+
+[Install]
+WantedBy=multi-user.target

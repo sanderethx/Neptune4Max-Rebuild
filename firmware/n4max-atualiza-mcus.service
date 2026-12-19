@@ -1,0 +1,18 @@
+[Unit]
+Description=Neptune 4 Max: grava o Klipper nas placas quando o host é atualizado (n4max-atualiza-mcus)
+After=moonraker.service
+Wants=moonraker.service
+
+[Service]
+Type=simple
+User=mks
+Group=mks
+ExecStart=/usr/bin/python3 -u /home/mks/n4max/firmware/n4max_atualiza_mcus.py
+Restart=always
+RestartSec=10
+Nice=10
+# se o serviço for reiniciado no meio de uma gravação, a gravação não é interrompida
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target

@@ -33,6 +33,7 @@ TW_CAB = bytes.fromhex("3aa1bb447ffffe")      # cabeçalho dos pacotes do twfile
 LIVRE = re.compile(r"^(ip|arquivo|nome\d?|senha|titulo|modo_txt|t\d\d|klipper|moonraker|voyager|linha[1-9])$")
 GCODES = os.path.expanduser("~/printer_data/gcodes")
 ESTADO = os.path.expanduser("~/printer_data/n4max-tela.json")   # ajuste de Z ainda não salvo
+RETOMADA = os.path.expanduser("~/printer_data/retomada/estado.json")   # do serviço n4max-retomada
 LETREIRO_PAUSA, LETREIRO_PASSO, LETREIRO_TICK = 1.5, 0.2, 0.125   # textos que não cabem (s)
 FUNDO_MINI = {"ep0": (20, 22, 27), "ep1": (14, 16, 20)}   # cor em volta da miniatura; as demais: (26, 29, 35)
 log = logging.getLogger("n4maxtela")
@@ -304,6 +305,8 @@ class App:
         self.ja_alertou_filamento = False
         self.z_ajuste = float(self.carrega_estado().get("z_ajuste", 0) or 0)
         self.estava_imprimindo = False
+        self.retomada_cache = (None, None)  # (mtime do estado.json do n4max-retomada, conteúdo)
+        self.retomada_vista = None          # RETOMAR_* já oferecido nesta sessão
         self.args = a
         self.loop = asyncio.get_event_loop()
         self.tela = Tela(a.port, self.loop, self.msg_tela)
@@ -639,6 +642,23 @@ class App:
         except OSError as e:
             log.warning("estado: %s", e)
 
+    def retomada(self):
+        """Retomada pendente (RETOMAR_*.gcode gerado pelo n4max-retomada e ainda na lista)."""
+        try:
+            mt = os.stat(RETOMADA).st_mtime
+        except OSError:
+            return None
+        if self.retomada_cache[0] != mt:
+            try:
+                est = json.load(open(RETOMADA, encoding="utf-8"))
+            except (OSError, ValueError):
+                est = {}
+            self.retomada_cache = (mt, est)
+        est = self.retomada_cache[1]
+        if est.get("ativo") and est.get("gerado") and os.path.exists(os.path.join(GCODES, est["gerado"])):
+            return est
+        return None
+
     def pergunta_z(self):
         return abs(self.z_ajuste) >= 0.0005 and not self.imprimindo() and self.klippy_ok()
 
@@ -676,6 +696,12 @@ class App:
             self.pilha = []
             self.mostra(self.home(), empilha=False)
             return
+        if wh == "ready" and self.pagina == "inicio" and not self.imprimindo():
+            r = self.retomada()
+            if r and r["gerado"] != self.retomada_vista:   # oferece uma vez por arquivo gerado
+                self.retomada_vista = r["gerado"]
+                self.mostra("alerta_retomar")
+                return
         ativo = self.o("manual_probe").get("is_active")
         if ativo and self.pagina != "zoffset":
             self.mostra("zoffset")
@@ -1139,7 +1165,9 @@ class App:
 
     async def anima_splash(self):
         """Barra de carregamento animada (cobre a barra fina e parada da imagem)."""
-        x0, y0, w, h, seg = 140, 198, 200, 6, 60
+        # tela em retrato 272x480: centrada, entre "Klipper · Moonraker · Voyager" (y 266) e a mensagem (y 330)
+        w, h, seg = 160, 6, 50
+        x0, y0 = (272 - w) // 2, 294
         fundo, cor = self.cores["painel2"], self.cores["ciano"]
         self.tela.cmd(f"fill {x0},{y0},{w},{h},{fundo}")
         t = 0.0
@@ -1180,6 +1208,14 @@ class App:
         self.paragrafo((f"Durante a impressão o bico foi ajustado em {'+' if z >= 0 else '−'}{num(abs(z), 3)} mm.",
                         f"Z-offset passa de {num(salvo, 3)} para {num(salvo - z, 3)} mm." if salvo is not None else "",
                         "Salvar reinicia o Klipper por alguns segundos."))
+
+    def p_alerta_retomar(self):
+        r = self.retomada() or {}
+        nome = re.sub(r"\.gcode$", "", os.path.basename(r.get("arquivo", "")))
+        cl, tl, z = r.get("camada"), r.get("total"), r.get("z")
+        onde = f"Parou na camada {cl} de {tl}" if cl and tl else f"Parou na camada {cl}" if cl else "Parou"
+        altura = f"(Z {num(z, 2)} mm)." if z is not None else ""
+        self.paragrafo((nome, onde, altura, "Confira se a peça está firme na mesa antes de retomar."))
 
     def p_alerta_erro(self):
         wh = self.o("webhooks")
@@ -1359,6 +1395,16 @@ class App:
             self.z_ajuste = 0.0
             self.salva_estado()
             self.volta()
+        elif pg == "alerta_retomar":
+            r = self.retomada()
+            if not r:
+                self.volta()
+            elif n == "retomar":
+                self.rpc("printer.print.start", filename=r["gerado"])
+                self.volta()
+            elif n == "descartar" and self.confirma("descartar_retomada"):
+                self.rpc("server.files.delete_file", path="gcodes/" + r["gerado"])
+                self.volta()
         elif pg == "alerta_erro":
             if n == "reiniciar":
                 self.rpc("printer.firmware_restart")

@@ -1,0 +1,13 @@
+[Unit]
+Description=RK3328: watchdog usa o 1º reset global (reinicia a placa de verdade)
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/mks/n4max/system/watchdog_reset.py
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target

@@ -3556,6 +3556,105 @@
    "barras": [],
    "miniaturas": [],
    "sinais": []
+  },
+  "alerta_retomar": {
+   "fundo": 42,
+   "press": 43,
+   "textos": [
+    {
+     "n": "linha0",
+     "x": 28,
+     "y": 140,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Grow Light for the Rail",
+     "botao": null
+    },
+    {
+     "n": "linha1",
+     "x": 28,
+     "y": 159,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "parou na camada 775 de 851",
+     "botao": null
+    },
+    {
+     "n": "linha2",
+     "x": 28,
+     "y": 178,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "(Z 108,56 mm).",
+     "botao": null
+    },
+    {
+     "n": "linha3",
+     "x": 28,
+     "y": 197,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "Confira se a peça está",
+     "botao": null
+    },
+    {
+     "n": "linha4",
+     "x": 28,
+     "y": 216,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "firme na mesa antes de",
+     "botao": null
+    },
+    {
+     "n": "linha5",
+     "x": 28,
+     "y": 235,
+     "w": 216,
+     "h": 16,
+     "f": 0,
+     "cor": 61277,
+     "al": "centro",
+     "ex": "retomar.",
+     "botao": null
+    }
+   ],
+   "botoes": [
+    {
+     "n": "descartar",
+     "x": 32,
+     "y": 284,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    },
+    {
+     "n": "retomar",
+     "x": 32,
+     "y": 334,
+     "w": 209,
+     "h": 43,
+     "sel": false
+    }
+   ],
+   "barras": [],
+   "miniaturas": [],
+   "sinais": []
   }
  },
  "fontes": {

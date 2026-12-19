@@ -1,0 +1,16 @@
+[Unit]
+Description=Neptune 4 Max: retomada de impressão após travamento/erro (n4max-retomada)
+After=moonraker.service
+Wants=moonraker.service
+
+[Service]
+Type=simple
+User=mks
+Group=mks
+ExecStart=/usr/bin/python3 -u /home/mks/n4max/retomada/n4max_retomada.py
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

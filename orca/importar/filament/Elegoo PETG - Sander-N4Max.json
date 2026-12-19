@@ -47,10 +47,10 @@
         "245"
     ],
     "supertack_plate_temp": [
-        "75"
+        "50"
     ],
     "supertack_plate_temp_initial_layer": [
-        "75"
+        "50"
     ],
     "support_material_interface_fan_speed": [
         "100"

@@ -1,0 +1,8 @@
+[Unit]
+Description=Neptune 4 Max: instala o klipper_mcu compilado (firmware/out/linux) e reinicia o MCU Linux
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/test -s /home/mks/n4max/firmware/out/linux/klipper.elf
+ExecStart=/usr/bin/install -m 755 -o root -g root /home/mks/n4max/firmware/out/linux/klipper.elf /usr/local/bin/klipper_mcu
+ExecStart=/usr/bin/systemctl restart klipper-mcu.service

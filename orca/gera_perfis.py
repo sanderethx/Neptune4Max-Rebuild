@@ -43,7 +43,9 @@ def maquina(host):
         "machine_start_gcode": (
             "SET_PRINT_STATS_INFO TOTAL_LAYER_COUNT={total_layer_count}\n"
             "START_PRINT BED={bed_temperature_initial_layer_single} "
-            "EXTRUDER={nozzle_temperature_initial_layer[0]} MATERIAL={filament_type[0]} ETAPAS=1\n"
+            "EXTRUDER={nozzle_temperature_initial_layer[0]} MATERIAL={filament_type[0]} ETAPAS=1 "
+            # Cool Plate = placa fria (a Supertack aquece, com temperatura mais baixa): a impressora não aquece a mesa (macros M140/M190)
+            "PLACA_FRIA={if curr_bed_type==\"Cool Plate\"}1{else}0{endif}\n"
             # uma etapa por linha: o Klipper atende o cancelamento entre elas
             "_INICIO_MESA\n" + "_INICIO_SOAK MAX=1\n" * 5 +
             "_INICIO_HOME\n_INICIO_MALHA\n_INICIO_BICO\n_INICIO_FIM"),
@@ -132,15 +134,19 @@ PLACAS = ("cool_plate_temp", "eng_plate_temp", "hot_plate_temp", "textured_plate
           "supertack_plate_temp", "textured_cool_plate_temp")
 
 
-def placas(temp, inicial=None, fria=None):
+def placas(temp, inicial=None, fria=None, supertack=None):
     """Temperatura da mesa em todas as placas; fria = (temp, 1ª camada) da Cool Plate
-    (0 = o Orca avisa que o material não serve nessa placa)."""
+    (0 = o Orca avisa que o material não serve nessa placa; com a Cool Plate a
+    impressora não aquece a mesa, PLACA_FRIA=1); supertack = temperatura da
+    Supertack (mais baixa, igual na 1ª camada)."""
     d = {}
     for k in PLACAS:
         d[k] = [str(temp)]
         d[k + "_initial_layer"] = [str(inicial if inicial is not None else temp)]
     if fria is not None:
         d["cool_plate_temp"], d["cool_plate_temp_initial_layer"] = [str(fria[0])], [str(fria[1])]
+    if supertack is not None:
+        d["supertack_plate_temp"] = d["supertack_plate_temp_initial_layer"] = [str(supertack)]
     return d
 
 
@@ -148,13 +154,13 @@ def placas(temp, inicial=None, fria=None):
 FILAMENTOS = {
     # placa fria: PLA a 40 °C (45 na 1ª camada); a sonda é indutiva e o z-offset foi
     # medido com a mesa a 60 °C: conferir a 1ª camada nessa placa e ajustar ao vivo
-    "Elegoo PLA": ("PLA", "Elegoo PLA @EN4 Series", dict(placas(60, fria=(40, 45)), **{
+    "Elegoo PLA": ("PLA", "Elegoo PLA @EN4 Series", dict(placas(60, fria=(40, 45), supertack=35), **{
         "filament_vendor": ["Elegoo"],
         "nozzle_temperature": ["210"],
         "nozzle_temperature_initial_layer": ["215"],
         "default_filament_colour": ["#FFFFFF"],
     })),
-    "Elegoo PLA+": ("PLA", "Elegoo PLA+ @EN4 Series", dict(placas(60, fria=(40, 45)), **{
+    "Elegoo PLA+": ("PLA", "Elegoo PLA+ @EN4 Series", dict(placas(60, fria=(40, 45), supertack=35), **{
         "filament_vendor": ["Elegoo"],
         "filament_type": ["PLA"],                 # START_PRINT MATERIAL=PLA
         "nozzle_temperature": ["220"],
@@ -164,7 +170,7 @@ FILAMENTOS = {
         "filament_max_volumetric_speed": ["16"],
         "default_filament_colour": ["#FFFFFF"],
     })),
-    "Elegoo PETG": ("PETG", "Elegoo PETG @EN4 Series", dict(placas(75, 75, fria=(0, 0)), **{
+    "Elegoo PETG": ("PETG", "Elegoo PETG @EN4 Series", dict(placas(75, 75, fria=(0, 0), supertack=50), **{
         "filament_vendor": ["Elegoo"],
         "nozzle_temperature": ["240"],
         "nozzle_temperature_initial_layer": ["245"],

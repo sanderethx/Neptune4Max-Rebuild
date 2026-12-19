@@ -191,8 +191,19 @@ step "Tela (n4max-tela)"
 "$REPO/tela/cliente/instalar.sh"
 
 # ---------------------------------------------------------------------------
+step "Retomada de impressão (n4max-retomada)"
+"$REPO/retomada/instalar.sh"
+
+# ---------------------------------------------------------------------------
+step "Atualização automática das placas (n4max-atualiza-mcus)"
+"$REPO/firmware/instalar_servico.sh"
+
+# ---------------------------------------------------------------------------
 step "Registros persistentes e watchdog"
 "$REPO/system/logs-watchdog.sh"
+"$REPO/system/caixa-preta.sh"
+"$REPO/system/watchdog-reset.sh"
+"$REPO/system/cpuidle-raso.sh"
 
 # ---------------------------------------------------------------------------
 step "CPU fixa em 1008 MHz (como na SK1)"

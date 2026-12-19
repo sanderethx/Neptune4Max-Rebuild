@@ -687,7 +687,15 @@ def alerta_z(p):
             (("descartar", "Descartar", PANEL2, TEXT), ("salvar", "Salvar", A, BG)), A)
 
 
-PAGINAS_EXTRAS = (("zoffset", zoffset), ("alerta_z", alerta_z))
+def alerta_retomar(p):
+    """Ao ligar, depois de travamento/erro/queda de energia: o n4max-retomada gerou o RETOMAR_*."""
+    dialogo(p, inicio, "Impressão interrompida",
+            ("Grow Light for the Rail", "parou na camada 775 de 851", "(Z 108,56 mm).",
+             "Confira se a peça está", "firme na mesa antes de", "retomar."),
+            (("descartar", "Descartar", PANEL2, TEXT), ("retomar", "Retomar impressão", A, BG)), (255, 170, 60))
+
+
+PAGINAS_EXTRAS = (("zoffset", zoffset), ("alerta_z", alerta_z), ("alerta_retomar", alerta_retomar))
 
 
 def extras():

@@ -1,0 +1,13 @@
+[Unit]
+Description=Neptune 4 Max: caixa-preta (estado do sistema a cada 10 s)
+
+[Service]
+Type=simple
+User=mks
+ExecStart=/usr/bin/python3 -u /home/mks/n4max/system/caixa_preta.py
+Restart=always
+RestartSec=5
+Nice=15
+
+[Install]
+WantedBy=multi-user.target
