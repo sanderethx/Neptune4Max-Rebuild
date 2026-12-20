@@ -7,6 +7,9 @@
         "Elegoo PLA+ - Sander-N4Max"
     ],
     "default_print_profile": "0.20mm Standard @N4Max PLA - Sander-N4Max",
+    "extruder_clearance_height_to_lid": "430",
+    "extruder_clearance_height_to_rod": "55",
+    "extruder_clearance_radius": "55",
     "from": "User",
     "host_type": "moonraker",
     "inherits": "Elegoo Neptune 4 Max 0.4 nozzle",
@@ -52,6 +55,7 @@
     "machine_start_gcode": "SET_PRINT_STATS_INFO TOTAL_LAYER_COUNT={total_layer_count}\nSTART_PRINT BED={bed_temperature_initial_layer_single} EXTRUDER={nozzle_temperature_initial_layer[0]} MATERIAL={filament_type[0]} ETAPAS=1 PLACA_FRIA={if curr_bed_type==\"Cool Plate\"}1{else}0{endif}\n_INICIO_MESA\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_SOAK MAX=1\n_INICIO_HOME\n_INICIO_MALHA\n_INICIO_BICO\n_INICIO_FIM",
     "name": "Elegoo Neptune 4 Max 0.4 - Sander-N4Max",
     "print_host": "192.168.1.100",
+    "printable_height": "430",
     "printer_settings_id": "Elegoo Neptune 4 Max 0.4 - Sander-N4Max",
     "retract_lift_below": [
         "478"

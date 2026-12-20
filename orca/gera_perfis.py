@@ -10,8 +10,9 @@ ajustes por material. Igual ao gerador da TwoTrees SK1.
 Processos em uma versão por material (PLA, PETG, ABS: suporte diferente); o
 PLA+ usa os processos de PLA.
 
-Uso: gera_perfis.py --importar PASTA [--host IP]
+Uso: gera_perfis.py --importar PASTA [--host IP] [--cooler]
        (arquivos para Arquivo → Importar → Importar configurações)
+       --cooler: cooler preso no eixo X (o padrão é COOLER_X abaixo)
 """
 import json
 import os
@@ -20,6 +21,17 @@ import sys
 SUFIXO = " - Sander-N4Max"
 VERSAO = "2.4.0.15"
 MAQUINA = "Elegoo Neptune 4 Max 0.4" + SUFIXO
+
+# Cooler preso no eixo X (mesma chave em retomada/n4max_retomada.py). Muda a folga do
+# cabeçote para imprimir uma peça de cada vez (Sequência de impressão: por objeto).
+COOLER_X = False
+FOLGA_CABECOTE = {
+    # raio em volta do bico; altura do bico até o pórtico (peças, menos a última, abaixo disso)
+    False: {"extruder_clearance_radius": "55",          # medido em 20/12/2026
+            "extruder_clearance_height_to_rod": "55"},  # bico ao fundo do perfil do X (medido)
+    True:  {"extruder_clearance_radius": "55",
+            "extruder_clearance_height_to_rod": "5"},   # o cooler pende até 5 mm do bico
+}
 
 # perfis de sistema da Elegoo (resources/profiles/Elegoo, Orca 2.4)
 PROCESSOS = (
@@ -32,8 +44,10 @@ PROCESSOS = (
 )
 
 
-def maquina(host):
+def maquina(host, cooler=COOLER_X):
     return {
+        **FOLGA_CABECOTE[cooler],
+        "extruder_clearance_height_to_lid": "430",   # sem tampa: o limite é a altura útil
         "inherits": "Elegoo Neptune 4 Max 0.4 nozzle",
         "printer_settings_id": MAQUINA,
         "host_type": "moonraker",
@@ -50,6 +64,7 @@ def maquina(host):
             "_INICIO_MESA\n" + "_INICIO_SOAK MAX=1\n" * 5 +
             "_INICIO_HOME\n_INICIO_MALHA\n_INICIO_BICO\n_INICIO_FIM"),
         "machine_end_gcode": "END_PRINT",
+        "printable_height": "430",            # = position_max do stepper_z (n4max/mainboard.cfg)
         "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]",
         "layer_change_gcode": "SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}\n;AFTER_LAYER_CHANGE\n;[layer_z]",
         "machine_pause_gcode": "PAUSE",
@@ -204,8 +219,9 @@ def main():
         sys.exit(__doc__)
     raiz = a[1]
     host = a[a.index("--host") + 1] if "--host" in a else "192.168.1.100"
+    cooler = "--cooler" in a or COOLER_X
     grava(os.path.join(raiz, "machine"), MAQUINA,
-          dict(maquina(host), name=MAQUINA, **{"from": "User", "version": VERSAO}))
+          dict(maquina(host, cooler), name=MAQUINA, **{"from": "User", "version": VERSAO}))
     for material, suporte in MATERIAIS.items():
         for base in PROCESSOS:
             nome = processo(base, material)

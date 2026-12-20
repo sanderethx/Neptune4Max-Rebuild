@@ -42,10 +42,17 @@ MARCA = "; n4max-retomada "
 INTERVALO = 2.0          # s entre consultas
 GRAVA_A_CADA = 5.0       # s entre gravações em disco durante a impressão
 FOLGA = 60.0             # mm entre bico/sonda e qualquer peça no ponto de home do Z
-FOLGA_BAIXA = 20.0       # idem quando a peça é mais baixa que o cooler (PORTICO_ALT): só bico, sonda e purga
+FOLGA_BAIXA = 20.0       # idem quando a peça é mais baixa que o pórtico (PORTICO_ALT): só bico, sonda e purga
 FAIXA_BORDA = 40.0       # home do Z e purga só nos 40 mm do fundo ou da frente do Y (fundo preferido)
-PORTICO_Y = (-40.0, 110.0)  # faixa de Y (rel. ao bico): cabeçote na frente, cooler de 35 mm atrás do eixo X; + = fundo
-PORTICO_ALT = 5.0        # mm do bico até o ponto mais baixo do cooler (pende 50 mm do eixo X): conservador
+# Pórtico do X: faixa de Y (rel. ao bico, + = fundo) e altura do bico até o ponto mais baixo.
+# COOLER_X = True quando o cooler estiver preso no eixo X (mesma chave em orca/gera_perfis.py).
+COOLER_X = False
+if COOLER_X:
+    PORTICO_Y = (-40.0, 110.0)  # cabeçote na frente, cooler de 35 mm atrás do eixo X
+    PORTICO_ALT = 5.0           # cooler pende 50 mm do eixo X: conservador
+else:
+    PORTICO_Y = (20.0, 50.0)    # perfil do X de 25 a 45 mm atrás do bico (medido em 20/12/2026), +5 mm
+    PORTICO_ALT = 50.0          # 55 mm do bico ao fundo do perfil (medido), -5 mm
 ESPERA_MESA = 300        # s de mesa quente antes de descer a sonda
 BICO_ESPERA = 150        # °C do bico enquanto a mesa aquece (não escorre)
 PURGA_MM = 40.0
@@ -305,9 +312,9 @@ def faixa_y(pol):
 def escolhe_ponto(maq, pols, malhas, altura=0.0):
     """Ponto livre para o home do Z e a purga, no FUNDO ou na FRENTE da mesa (fundo preferido).
 
-    Na Neptune 4 Max a mesa anda em Y; o pórtico do X e o cooler preso nele ocupam todo o
-    X numa faixa fixa em volta do bico (PORTICO_Y) e descem junto com o Z. Se a peça é mais
-    alta que o ponto mais baixo deles (PORTICO_ALT), essa faixa não pode cruzar nenhuma
+    Na Neptune 4 Max a mesa anda em Y; o pórtico do X (e o cooler, se COOLER_X) ocupa todo o
+    X numa faixa fixa em volta do bico (PORTICO_Y) e desce junto com o Z. Se a peça é mais
+    alta que o ponto mais baixo dele (PORTICO_ALT), essa faixa não pode cruzar nenhuma
     peça. Além disso, bico, sonda e purga ficam a FOLGA mm do contorno das peças.
     Entre os pontos válidos: altura da mesa conhecida (malha), folga, mais à esquerda."""
     ox, oy = maq["sonda_off"]
@@ -323,7 +330,7 @@ def escolhe_ponto(maq, pols, malhas, altura=0.0):
         for by in linhas_y:
             if altura > PORTICO_ALT and any(
                     a <= by + PORTICO_Y[1] and b >= by + PORTICO_Y[0] for a, b in map(faixa_y, pols)):
-                continue                                    # o cooler/pórtico bateria na peça
+                continue                                    # o pórtico (ou o cooler) bateria na peça
             sx, sy = bx + ox, by + oy
             if not (xmin <= sx <= xmax and ymin <= sy <= ymax):
                 continue
@@ -366,7 +373,7 @@ def gera(est, maq, saida_dir=None):
     altura = max(st["z_imp"], st["z_camada"] or 0)
     ponto = escolhe_ponto(maq, pols, [m_imp, m_ref], altura)
     if not ponto:
-        raise RuntimeError("sem ponto livre no fundo nem na frente da mesa para o home do Z (o cooler do X bateria na peca)")
+        raise RuntimeError("sem ponto livre no fundo nem na frente da mesa para o home do Z (o portico do X bateria na peca)")
 
     # Altura da mesa no ponto livre, no referencial da impressão (Z=0 = mesa onde o
     # safe_z_home referenciou). Acima do fade_end a malha não compensava nada.

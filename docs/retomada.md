@@ -28,9 +28,12 @@ firme na mesa. O arquivo faz, nesta ordem:
    - O ponto fica nos 40 mm do fundo ou da frente do Y.
    - O bico, a sonda e a purga ficam a pelo menos 60 mm do contorno das peças (o
      `EXCLUDE_OBJECT_DEFINE`, ou a área já impressa).
-   - Como a mesa anda em Y, o pórtico do X e o cooler preso nele ocupam todo o X e descem
-     com o Z. Se a peça é mais alta que o ponto mais baixo deles, a faixa do pórtico
-     (`PORTICO_Y` / `PORTICO_ALT`) não pode cruzar nenhuma peça.
+   - Como a mesa anda em Y, o pórtico do X ocupa todo o X e desce com o Z. Se a peça é mais
+     alta que o ponto mais baixo dele, a faixa do pórtico (`PORTICO_Y` / `PORTICO_ALT`) não
+     pode cruzar nenhuma peça.
+   - Sem cooler no eixo X (`COOLER_X = False`), o perfil fica de 25 a 45 mm atrás do bico e
+     a 55 mm de altura. Com o cooler (`COOLER_X = True`), a faixa vai de 40 mm à frente a
+     110 mm atrás e desce até 5 mm do bico. A mesma chave existe em `orca/gera_perfis.py`.
    - Entre os pontos válidos, prefere o mais à esquerda.
 3. Desce a sonda (`PROBE`) nesse ponto e referencia o Z.
 4. Compensa a diferença de altura da mesa entre esse ponto e o centro, onde o Z foi
